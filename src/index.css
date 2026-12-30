@@ -39,14 +39,26 @@
   }
 
   h1 {
-    font-family: var(--font-sans);
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
     letter-spacing: -0.015em;
   }
 
-  h2, h3, h4 {
+  h4 {
     font-family: var(--font-mono);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.01em;
   }
 
@@ -56,9 +68,7 @@
   }
 }
 
-/* =========================================================
-   Shared Architectural Grid & Base Patterns
-   ========================================================= */
+/* Architectural grid & alternating dot-matrix surface */
 .bg-builder-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
@@ -67,59 +77,30 @@
 }
 
 .bg-zine-dots {
-  background-color: #080808;
-}
-
-/* =========================================================
-   THEME 2: Tactile Zine Overrides (strict 0px corners!)
-   ========================================================= */
-html[data-theme="zine"] h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-html[data-theme="zine"] h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-
-html[data-theme="zine"] h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-html[data-theme="zine"] .bg-zine-dots {
   background-color: #101010;
   background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
-/* Hard-offset tactile pressable primary button (0px corners, zero blur) */
+/* Hard-offset tactile pressable buttons (strict 0px corners, zero blur) */
 .sbg-btn-primary {
+  box-shadow: 4px 4px 0 0 #FF6200;
   transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 120ms ease,
     background-color 150ms ease,
     border-color 150ms ease;
 }
 
-html[data-theme="zine"] .sbg-btn-primary {
-  box-shadow: 4px 4px 0 0 #FF6200;
-}
-
-html[data-theme="zine"] .sbg-btn-primary:hover {
+.sbg-btn-primary:hover {
   transform: translate3d(2px, 2px, 0);
   box-shadow: 2px 2px 0 0 #FFFFFF;
 }
 
-html[data-theme="zine"] .sbg-btn-primary:active {
+.sbg-btn-primary:active {
   transform: translate3d(4px, 4px, 0);
   box-shadow: 0 0 0 0 #FF6200;
 }
 
-/* Hard-offset secondary button in Zine theme */
 .sbg-btn-secondary {
   transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 120ms ease,
@@ -127,18 +108,17 @@ html[data-theme="zine"] .sbg-btn-primary:active {
     background-color 150ms ease;
 }
 
-html[data-theme="zine"] .sbg-btn-secondary:hover {
+.sbg-btn-secondary:hover {
   transform: translate3d(-2px, -2px, 0);
   box-shadow: 3px 3px 0 0 #B052FF;
 }
 
-/* Tactile console card shadow in Zine mode */
-html[data-theme="zine"] .sbg-console-shell {
+/* Tactile console card & grid tile pop */
+.sbg-console-shell {
   box-shadow: 6px 6px 0 0 #FF6200;
   border-color: #FFFFFF;
 }
 
-/* Tactile grid tile pop on hover in Zine mode */
 .sbg-tile {
   transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 150ms ease,
@@ -146,7 +126,7 @@ html[data-theme="zine"] .sbg-console-shell {
     background-color 150ms ease;
 }
 
-html[data-theme="zine"] .sbg-tile:hover {
+.sbg-tile:hover {
   position: relative;
   z-index: 2;
   border-color: #FF6200;
@@ -154,64 +134,39 @@ html[data-theme="zine"] .sbg-tile:hover {
   box-shadow: 4px 4px 0 0 #FF6200;
 }
 
-/* High-contrast orange Join The Guild banner in Zine mode */
+/* High-contrast orange Join The Guild banner */
 .sbg-cta-banner {
-  background-color: #080808;
-  border-color: #3B3B3B;
-}
-
-html[data-theme="zine"] .sbg-cta-banner {
   background-color: #FF6200;
   border-color: #080808;
   box-shadow: 8px 8px 0 0 #FFFFFF;
 }
 
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-header {
+.sbg-cta-banner .sbg-cta-header {
   border-bottom-color: rgba(8, 8, 8, 0.28);
 }
 
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-eyebrow,
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-title,
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-copy {
+.sbg-cta-banner .sbg-cta-eyebrow,
+.sbg-cta-banner .sbg-cta-title,
+.sbg-cta-banner .sbg-cta-copy {
   color: #080808;
 }
 
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-grid {
+.sbg-cta-banner .sbg-cta-grid {
   background-color: #080808;
 }
 
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-card {
+.sbg-cta-banner .sbg-cta-card {
   background-color: #080808;
   transition: transform 130ms cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 130ms ease;
 }
 
-html[data-theme="zine"] .sbg-cta-banner .sbg-cta-card:hover {
+.sbg-cta-banner .sbg-cta-card:hover {
   background-color: #161616;
   transform: translate3d(-2px, -2px, 0);
 }
 
-/* Floating Theme Switcher hard offset in Zine mode */
-html[data-theme="zine"] .sbg-switcher-btn {
-  box-shadow: 4px 4px 0 0 #B052FF;
-}
-
-html[data-theme="zine"] .sbg-switcher-btn:hover {
-  transform: translate3d(2px, 2px, 0);
-  box-shadow: 2px 2px 0 0 #FF6200;
-}
-
-/* Only show Zine-specific flourishes (ticker, progress bar) in Zine mode */
-.zine-only {
-  display: none;
-}
-html[data-theme="zine"] .zine-only {
-  display: block;
-}
-
-/* =========================================================
-   Marquee Ticker (Pausable, compositor-only)
-   ========================================================= */
+/* Marquee Ticker (Pausable, compositor-only) */
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -313,33 +268,17 @@ html[data-theme="zine"] .zine-only {
   }
 }
 
-/* Flat, strict 0px corner card */
-.builder-card {
-  background: #080808;
-  border: 1px solid #3B3B3B;
-  border-radius: 0;
-}
-
-.builder-card-hover {
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-.builder-card-hover:hover {
-  border-color: #FFFFFF;
-  background: #121212;
-}
-
-/* Native <dialog> modal — strict 0px corners, flat hairline border */
+/* Native <dialog> modal — strict 0px corners, tactile hard-offset shadow */
 dialog.sbg-dialog {
   color: #F9F9F9;
   background: #080808;
-  border: 1px solid #3B3B3B;
+  border: 1px solid #FFFFFF;
   border-radius: 0;
   padding: 0;
   max-width: min(92vw, 40rem);
   width: 100%;
   margin: auto;
-  box-shadow: none;
+  box-shadow: 6px 6px 0 0 #FF6200;
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   transition:
@@ -348,11 +287,6 @@ dialog.sbg-dialog {
     display,
     overlay;
   transition-behavior: allow-discrete;
-}
-
-html[data-theme="zine"] dialog.sbg-dialog {
-  border-color: #FFFFFF;
-  box-shadow: 6px 6px 0 0 #FF6200;
 }
 
 dialog.sbg-dialog[open] {

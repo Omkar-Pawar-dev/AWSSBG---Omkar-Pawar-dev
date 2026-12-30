@@ -133,7 +133,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
       )}
       <div
         aria-hidden="true"
-        className="zine-only absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#FF6200] via-[#B052FF] to-[#34D399]"
+        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#FF6200] via-[#B052FF] to-[#34D399]"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
     </header>
