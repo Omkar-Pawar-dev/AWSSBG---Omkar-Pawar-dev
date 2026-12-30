@@ -27,6 +27,17 @@ export function BrandMark() {
 
 export function Navbar({ onOpenJoin }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -71,7 +82,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenJoin('join')}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-white bg-white px-5 py-1.5 text-sm font-medium text-[#080808] transition-colors hover:bg-[#FF6200] hover:border-[#FF6200]"
+            className="sbg-btn-primary inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-white bg-white px-5 py-1.5 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
           >
             Join Our Community
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -120,6 +131,11 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
           </nav>
         </div>
       )}
+      <div
+        aria-hidden="true"
+        className="zine-only absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#FF6200] via-[#B052FF] to-[#34D399]"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
     </header>
   );
 }

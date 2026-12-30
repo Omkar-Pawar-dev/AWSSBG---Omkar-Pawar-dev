@@ -11,7 +11,7 @@ export function ChapterSection({ onMeetChapter }: ChapterSectionProps) {
     <section
       id="chapter"
       aria-labelledby="chapter-heading"
-      className="border-t border-[#3B3B3B] bg-[#080808] py-20 sm:py-24"
+      className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -47,7 +47,7 @@ export function ChapterSection({ onMeetChapter }: ChapterSectionProps) {
             {CHAPTER_ROLES.map((item) => (
               <article
                 key={item.id}
-                className="bg-[#080808] p-5 transition-colors hover:bg-[#121212] flex flex-col gap-4"
+                className="sbg-tile bg-[#080808] p-5 hover:bg-[#121212] flex flex-col gap-4"
               >
                 <div className="flex items-center gap-3">
                   <div
