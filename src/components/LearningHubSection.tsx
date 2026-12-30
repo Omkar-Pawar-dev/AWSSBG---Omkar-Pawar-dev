@@ -13,7 +13,7 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
     <section
       id="learning"
       aria-labelledby="learning-heading"
-      className="border-t border-[#3B3B3B] bg-[#080808] py-20 sm:py-24"
+      className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -51,7 +51,7 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
               return (
                 <article
                   key={item.id}
-                  className="bg-[#080808] p-5 transition-colors hover:bg-[#121212] flex flex-col justify-between gap-5"
+                  className="sbg-tile bg-[#080808] p-5 hover:bg-[#121212] flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">

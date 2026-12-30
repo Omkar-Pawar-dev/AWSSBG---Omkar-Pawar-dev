@@ -2,12 +2,11 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Exact live AWS Builder Center (builder.aws.com) dark tokens */
   --color-bc-bg: #080808;
-  --color-bc-surface: #121212;
+  --color-bc-surface: #111111;
   --color-bc-surface-alt: #242424;
   --color-bc-border: #3B3B3B;
   --color-bc-border-strong: #5C5C5C;
@@ -57,12 +56,185 @@
   }
 }
 
-/* Subtle flat hairline grid */
+/* =========================================================
+   Shared Architectural Grid & Base Patterns
+   ========================================================= */
 .bg-builder-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+.bg-zine-dots {
+  background-color: #080808;
+}
+
+/* =========================================================
+   THEME 2: Tactile Zine Overrides (strict 0px corners!)
+   ========================================================= */
+html[data-theme="zine"] h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+html[data-theme="zine"] h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+html[data-theme="zine"] h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html[data-theme="zine"] .bg-zine-dots {
+  background-color: #101010;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Hard-offset tactile pressable primary button (0px corners, zero blur) */
+.sbg-btn-primary {
+  transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 120ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+html[data-theme="zine"] .sbg-btn-primary {
+  box-shadow: 4px 4px 0 0 #FF6200;
+}
+
+html[data-theme="zine"] .sbg-btn-primary:hover {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 2px 2px 0 0 #FFFFFF;
+}
+
+html[data-theme="zine"] .sbg-btn-primary:active {
+  transform: translate3d(4px, 4px, 0);
+  box-shadow: 0 0 0 0 #FF6200;
+}
+
+/* Hard-offset secondary button in Zine theme */
+.sbg-btn-secondary {
+  transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 120ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+html[data-theme="zine"] .sbg-btn-secondary:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 3px 3px 0 0 #B052FF;
+}
+
+/* Tactile console card shadow in Zine mode */
+html[data-theme="zine"] .sbg-console-shell {
+  box-shadow: 6px 6px 0 0 #FF6200;
+  border-color: #FFFFFF;
+}
+
+/* Tactile grid tile pop on hover in Zine mode */
+.sbg-tile {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+html[data-theme="zine"] .sbg-tile:hover {
+  position: relative;
+  z-index: 2;
+  border-color: #FF6200;
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 4px 4px 0 0 #FF6200;
+}
+
+/* High-contrast orange Join The Guild banner in Zine mode */
+.sbg-cta-banner {
+  background-color: #080808;
+  border-color: #3B3B3B;
+}
+
+html[data-theme="zine"] .sbg-cta-banner {
+  background-color: #FF6200;
+  border-color: #080808;
+  box-shadow: 8px 8px 0 0 #FFFFFF;
+}
+
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-header {
+  border-bottom-color: rgba(8, 8, 8, 0.28);
+}
+
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-eyebrow,
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-title,
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-copy {
+  color: #080808;
+}
+
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-grid {
+  background-color: #080808;
+}
+
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-card {
+  background-color: #080808;
+  transition: transform 130ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 130ms ease;
+}
+
+html[data-theme="zine"] .sbg-cta-banner .sbg-cta-card:hover {
+  background-color: #161616;
+  transform: translate3d(-2px, -2px, 0);
+}
+
+/* Floating Theme Switcher hard offset in Zine mode */
+html[data-theme="zine"] .sbg-switcher-btn {
+  box-shadow: 4px 4px 0 0 #B052FF;
+}
+
+html[data-theme="zine"] .sbg-switcher-btn:hover {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 2px 2px 0 0 #FF6200;
+}
+
+/* Only show Zine-specific flourishes (ticker, progress bar) in Zine mode */
+.zine-only {
+  display: none;
+}
+html[data-theme="zine"] .zine-only {
+  display: block;
+}
+
+/* =========================================================
+   Marquee Ticker (Pausable, compositor-only)
+   ========================================================= */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sbg-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sbg-marquee-track {
+    animation: marquee-scroll 26s linear infinite;
+  }
+}
+
+.sbg-marquee:hover .sbg-marquee-track,
+.motion-paused .sbg-marquee-track {
+  animation-play-state: paused !important;
 }
 
 /* Ambient motion (compositor-only, pausable via .motion-paused) */
@@ -141,7 +313,7 @@
   }
 }
 
-/* Flat, strict 0px corner AWS Builder Center card */
+/* Flat, strict 0px corner card */
 .builder-card {
   background: #080808;
   border: 1px solid #3B3B3B;
@@ -176,6 +348,11 @@ dialog.sbg-dialog {
     display,
     overlay;
   transition-behavior: allow-discrete;
+}
+
+html[data-theme="zine"] dialog.sbg-dialog {
+  border-color: #FFFFFF;
+  box-shadow: 6px 6px 0 0 #FF6200;
 }
 
 dialog.sbg-dialog[open] {

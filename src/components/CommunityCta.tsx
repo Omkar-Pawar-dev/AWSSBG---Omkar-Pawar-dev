@@ -53,25 +53,25 @@ export function CommunityCta({ onOpenJoin }: CommunityCtaProps) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="border border-[#3B3B3B] bg-[#080808]">
-            <div className="p-7 sm:p-10 border-b border-[#3B3B3B]">
+          <div className="sbg-cta-banner border border-[#3B3B3B] bg-[#080808]">
+            <div className="sbg-cta-header p-7 sm:p-10 border-b border-[#3B3B3B]">
               <div className="max-w-2xl space-y-2.5">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF6200]">
+                <p className="sbg-cta-eyebrow font-mono text-xs uppercase tracking-[0.18em] text-[#FF6200]">
                   07 / Join The Guild
                 </p>
                 <h2
                   id="join-heading"
-                  className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
+                  className="sbg-cta-title font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
                 >
                   Ready to stop watching tutorials and start shipping?
                 </h2>
-                <p className="text-base leading-relaxed text-[#A3A3A3]">
+                <p className="sbg-cta-copy text-base leading-relaxed text-[#A3A3A3]">
                   Pick how you want to plug into the founding cohort at RMDSTIC, Pune.
                 </p>
               </div>
             </div>
 
-            <div className="grid gap-px bg-[#3B3B3B] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="sbg-cta-grid grid gap-px bg-[#3B3B3B] sm:grid-cols-2 lg:grid-cols-4">
               {actions.map((action) => {
                 const Icon = action.icon;
                 return (
@@ -79,7 +79,7 @@ export function CommunityCta({ onOpenJoin }: CommunityCtaProps) {
                     key={action.id}
                     type="button"
                     onClick={() => onOpenJoin(action.intent)}
-                    className="group cursor-pointer bg-[#080808] p-6 text-left transition-colors hover:bg-[#121212] flex flex-col justify-between gap-5"
+                    className="sbg-cta-card group cursor-pointer bg-[#080808] p-6 text-left transition-colors hover:bg-[#121212] flex flex-col justify-between gap-5"
                   >
                     <div className="space-y-3">
                       <div
