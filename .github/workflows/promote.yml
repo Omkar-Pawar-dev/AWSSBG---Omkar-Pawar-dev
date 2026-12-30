@@ -1,0 +1,70 @@
+name: Promote dev to main
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit SHA or ref on dev to promote"
+        required: false
+        default: "dev"
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    name: Promote clean dev snapshot to main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify target ref on dev
+        id: target
+        run: |
+          TARGET="${{ github.event.inputs.ref || 'dev' }}"
+          SHA=$(git rev-parse "origin/${TARGET}" 2>/dev/null || git rev-parse "${TARGET}")
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "Promoting ${SHA}"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install & verify
+        run: |
+          git checkout --detach "${{ steps.target.outputs.sha }}"
+          npm ci
+          npm run typecheck
+          npm run test
+          npm run build
+
+      - name: Publish clean snapshot to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git show-ref --verify --quiet refs/remotes/origin/main; then
+            git checkout -B main origin/main
+          else
+            git checkout --orphan main
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          # Sync tracked files from target SHA, excluding internal dev-only logs
+          git checkout "${{ steps.target.outputs.sha }}" -- .
+          for path in PROGRESS.md DECISIONS.md USER_FLOWS.md SPEC.md .cursor scripts/push-dev.ps1; do
+            git rm -rf --ignore-unmatch "$path" >/dev/null 2>&1 || true
+          done
+
+          if git diff --cached --quiet; then
+            echo "No changes to promote to main."
+            exit 0
+          fi
+
+          git commit -m "chore(release): promote ${{ steps.target.outputs.sha }} from dev"
+          git push origin main
