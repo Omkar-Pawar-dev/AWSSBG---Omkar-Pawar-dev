@@ -16,28 +16,17 @@ export function BrandMark() {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="32" height="32" rx="4" fill="#080808" />
-      <path
-        d="M16 7.5L23.5 11.75V20.25L16 24.5L8.5 20.25V11.75L16 7.5Z"
-        stroke="#FFFFFF"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <rect x="13.5" y="13.5" width="5" height="5" fill="#44B9D6" />
+      <rect width="32" height="32" fill="#080808" stroke="#3B3B3B" strokeWidth="1" />
+      <rect x="6" y="6" width="8" height="8" fill="#FF6200" />
+      <rect x="18" y="6" width="8" height="8" fill="#B052FF" />
+      <rect x="6" y="18" width="8" height="8" fill="#44B9D6" />
+      <rect x="18" y="18" width="8" height="8" fill="#34D399" />
     </svg>
   );
 }
 
 export function Navbar({ onOpenJoin }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -49,26 +38,18 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 w-full border-b border-[#E1E1E1] bg-white/95 backdrop-blur-md transition-all duration-150 ${
-        scrolled ? 'shadow-[0_1px_0_rgba(8,8,8,0.06)]' : ''
-      }`}
-    >
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-150 ${
-          scrolled ? 'h-14' : 'h-16'
-        }`}
-      >
+    <header className="sticky top-0 z-40 h-16 w-full border-b border-[#3B3B3B] bg-[#080808]">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <BrandMark />
           <div className="leading-tight">
-            <span className="block font-display text-sm sm:text-[15px] font-bold tracking-tight text-[#080808]">
-              AWS SBG <span className="text-[#0073BB]">@ RMDSTIC</span>
+            <span className="block font-mono text-sm font-medium tracking-tight text-white">
+              AWS SBG <span className="text-[#FF6200]">@ RMDSTIC</span>
             </span>
-            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B7280]">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3A3A3]">
               Pune • Founding Chapter
             </span>
           </div>
@@ -79,7 +60,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded px-3 py-1.5 text-sm font-medium text-[#4B5563] transition-colors hover:bg-[#F3F4F6] hover:text-[#080808]"
+              className="whitespace-nowrap px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#A3A3A3] transition-colors hover:bg-[#242424] hover:text-white"
             >
               {link.label}
             </a>
@@ -90,7 +71,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenJoin('join')}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md bg-[#080808] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0073BB] active:scale-[0.99]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-white bg-white px-5 py-1.5 text-sm font-medium text-[#080808] transition-colors hover:bg-[#FF6200] hover:border-[#FF6200]"
           >
             Join Our Community
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -103,7 +84,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex md:hidden items-center justify-center rounded-md border border-[#E1E1E1] bg-white p-2 text-[#080808] hover:border-[#080808]"
+          className="inline-flex md:hidden items-center justify-center border border-[#3B3B3B] bg-[#080808] p-2 text-white hover:border-white"
         >
           {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -112,7 +93,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden border-t border-[#E1E1E1] bg-white px-4 pb-5 pt-3"
+          className="md:hidden border-b border-t border-[#3B3B3B] bg-[#080808] px-4 pb-5 pt-3"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
@@ -120,7 +101,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded px-3 py-2.5 text-sm font-medium text-[#374151] hover:bg-[#F3F4F6] hover:text-[#080808]"
+                className="px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F9F9F9] hover:bg-[#242424] hover:text-white"
               >
                 {link.label}
               </a>
@@ -131,7 +112,7 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenJoin('join');
               }}
-              className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#080808] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0073BB]"
+              className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-white bg-white px-4 py-2.5 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
             >
               Join Our Community
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
