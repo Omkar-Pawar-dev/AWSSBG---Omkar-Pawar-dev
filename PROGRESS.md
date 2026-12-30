@@ -16,8 +16,8 @@
 | 1 | Bootstrap repo, `dev` branch, CI/CD & handover logs | `feat/ci-cd-bootstrap` | `7e6163b` | Done | Git & workflow check | Local only |
 | 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | `527a4aa` | Done | `typecheck`, `1 file / 1 test`, `build` | Local only |
 | 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | `ded08e3` | Done | `typecheck` | Local only |
-| 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | _committing_ | Done | `typecheck` | Local only |
-| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | — | Pending | — | Local only |
+| 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | `941bca0` | Done | `typecheck` | Local only |
+| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | _committing_ | Done | `typecheck` | Local only |
 | 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | — | Pending | — | Local only |
 | 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | — | Pending | — | Local only |
 | 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | — | Pending | — | Local only |
@@ -43,6 +43,10 @@
 ### Step 4 — Navbar (mobile drawer) & Hero section
 - Built sticky, scroll-condensing `Navbar` (`src/components/Navbar.tsx`) with geometric SVG mark, 6 section links, `Join Our Community` CTA, and accessible mobile drawer (`Esc` close).
 - Built `Hero` (`src/components/Hero.tsx`) with founding chapter badge, headline *"Building Tomorrow's Innovators, Today."*, primary/secondary/tertiary CTAs, interactive orbital + builder console visual, and WCAG 2.2.2 `Pause Motion` / `Play Motion` toggle.
+
+### Step 5 — Community Stats & Intro to AWS SBG sections
+- Built `CommunityStats` (`src/components/CommunityStats.tsx`) with 6 Founding Chapter metrics clearly marked as verified-only post-launch placeholders.
+- Built `IntroSection` (`src/components/IntroSection.tsx`) highlighting why AWS SBG started, founding chapter identity, student builder outcomes, and an About / Membership CTA.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
