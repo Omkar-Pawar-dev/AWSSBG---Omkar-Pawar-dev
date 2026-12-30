@@ -70,17 +70,4 @@ describe('AWS SBG @ RMDSTIC Landing Page', () => {
     fireEvent.click(screen.getByRole('button', { name: /Preview Submit/i }));
     expect(screen.getByText(/Preview captured for Aarav/i)).toBeInTheDocument();
   });
-
-  it('switches themes via floating ThemeSwitcher button', () => {
-    render(<App />);
-    expect(document.documentElement.dataset.theme).toBe('zine');
-
-    const switchToBuilder = screen.getByRole('button', { name: /Switch theme to Builder Grid/i });
-    fireEvent.click(switchToBuilder);
-    expect(document.documentElement.dataset.theme).toBe('builder');
-
-    const switchToZine = screen.getByRole('button', { name: /Switch theme to Tactile Zine/i });
-    fireEvent.click(switchToZine);
-    expect(document.documentElement.dataset.theme).toBe('zine');
-  });
 });

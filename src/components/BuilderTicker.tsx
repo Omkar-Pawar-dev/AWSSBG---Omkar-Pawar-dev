@@ -13,7 +13,7 @@ export function BuilderTicker() {
   return (
     <div
       aria-hidden="true"
-      className="zine-only sbg-marquee overflow-hidden border-b border-[#3B3B3B] bg-[#FF6200] py-2.5 text-[#080808]"
+      className="sbg-marquee overflow-hidden border-b border-[#3B3B3B] bg-[#FF6200] py-2.5 text-[#080808]"
     >
       <div className="sbg-marquee-track font-mono text-xs font-bold uppercase tracking-[0.14em]">
         {repeated.map((item, idx) => (

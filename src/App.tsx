@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { CalendarDays, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -13,7 +13,6 @@ import { ChapterSection } from './components/ChapterSection';
 import { CommunityCta } from './components/CommunityCta';
 import { Footer } from './components/Footer';
 import { ModalDialog } from './components/ModalDialog';
-import { ThemeSwitcher, type SiteTheme } from './components/ThemeSwitcher';
 import {
   LEARNING_HUB,
   type EventItem,
@@ -30,43 +29,12 @@ type ActiveModal =
   | { type: 'learning' }
   | { type: 'chapter' };
 
-function getInitialTheme(): SiteTheme {
-  if (typeof window === 'undefined') return 'zine';
-  const param = new URLSearchParams(window.location.search).get('theme');
-  if (param === 'builder' || param === 'zine') return param;
-  try {
-    if (typeof window.localStorage?.getItem === 'function') {
-      const saved = window.localStorage.getItem('sbg-theme');
-      if (saved === 'builder' || saved === 'zine') return saved;
-    }
-  } catch {
-    // ignore storage access errors
-  }
-  return 'zine';
-}
-
 export default function App() {
-  const [theme, setTheme] = useState<SiteTheme>(getInitialTheme);
   const [modal, setModal] = useState<ActiveModal>({ type: 'none' });
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [track, setTrack] = useState('Cloud Computing & AWS');
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      if (typeof window.localStorage?.setItem === 'function') {
-        window.localStorage.setItem('sbg-theme', theme);
-      }
-    } catch {
-      // ignore storage access errors
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'zine' ? 'builder' : 'zine'));
-  };
 
   const closeModal = () => {
     setModal({ type: 'none' });
@@ -123,8 +91,6 @@ export default function App() {
       </main>
 
       <Footer />
-
-      <ThemeSwitcher theme={theme} onToggle={toggleTheme} />
 
       {/* Join / Volunteer / Membership / Event Interest Dialog */}
       <ModalDialog

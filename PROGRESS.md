@@ -29,7 +29,8 @@
 | 14 | Re-theme to AWS Builder Center light palette & sharp corners | `feat/builder-center-theme` | `b81ffc4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 | 15 | Automate CI → promote clean `main` → GitHub Pages deploy | `fix/auto-cicd-pipeline` | `de48e7b` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed (`81d2bcd`) & auto-promoted to `main` (`77d6eb4`) |
 | 16 | Match exact live `builder.aws.com` dark theme & `0px` corners | `feat/builder-center-exact-theme` | `c724e98` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`33b3683`) |
-| 17 | Floating dual-theme switcher (`Tactile Zine` ↔ `Builder Grid`) | `feat/theme-switcher` | _pending_ | Done | `typecheck`, `1 file / 7 tests`, `build` | Local only |
+| 17 | Floating dual-theme switcher (`Tactile Zine` ↔ `Builder Grid`) | `feat/theme-switcher` | `1052e7d` | Done | `typecheck`, `1 file / 7 tests`, `build` | Superseded by Step 18 |
+| 18 | Remove theme switcher & lock `Tactile Zine` theme | `feat/lock-zine-theme` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -105,6 +106,11 @@
 - Added `src/components/BuilderTicker.tsx` (pausable `#FF6200` marquee ticker shown only in `Tactile Zine` mode) and a `2px` multi-color scroll-progress bar in `Navbar.tsx` (`zine-only`).
 - Styled `Tactile Zine` overrides in `src/index.css` preserving strict `0px` corners: bold `Space Grotesk` display headings, dot-matrix alternating bands (`bg-zine-dots`), hard-offset pressable shadows on buttons/console/tiles/dialogs, and a high-contrast `#FF6200` Join The Guild banner.
 - Added unit test in `src/App.test.tsx` covering live theme toggling.
+
+### Step 18 — Remove theme switcher & lock `Tactile Zine` theme
+- Deleted `src/components/ThemeSwitcher.tsx` and removed `data-theme` / `localStorage` / `?theme=` toggling from `src/App.tsx` and `index.html`.
+- Promoted `Tactile Zine` styles (`Space Grotesk` headings, dot-matrix alternating bands, hard-offset pressable shadows, `#FF6200` Join banner, marquee ticker, `2px` scroll-progress bar, strict `0px` corners) to the permanent default in `src/index.css`, `src/components/BuilderTicker.tsx`, and `src/components/Navbar.tsx`.
+- Removed the theme-switcher test from `src/App.test.tsx` (back to 6 focused tests).
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
