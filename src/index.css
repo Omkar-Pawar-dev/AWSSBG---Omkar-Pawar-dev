@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #070B14;
+  --color-obsidian-soft: #0A101E;
+  --color-surface: #0D1424;
+  --color-surface-raised: #131D33;
+  --color-border-subtle: rgba(148, 163, 184, 0.14);
+  --color-aws-amber: #FF9900;
+  --color-aws-amber-soft: #FFB84D;
+  --color-cloud-cyan: #38BDF8;
+  --color-cloud-indigo: #818CF8;
+  --color-builder-emerald: #34D399;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aws-amber);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural blueprint grid background */
+.bg-builder-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-hero-glow {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 153, 0, 0.15), transparent 44%),
+    radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.14), transparent 46%),
+    radial-gradient(circle at 52% 85%, rgba(129, 140, 248, 0.08), transparent 48%);
+}
+
+/* Ambient orb motion (compositor-only, pausable via .motion-paused) */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+  .animate-float-slower {
+    animation: float-slow 9.5s ease-in-out infinite reverse;
+  }
+  .animate-orbit-slow {
+    animation: orbit-spin 42s linear infinite;
+  }
+  .animate-pulse-soft {
+    animation: pulse-soft 4.5s ease-in-out infinite;
+  }
+}
+
+.motion-paused .animate-float-slow,
+.motion-paused .animate-float-slower,
+.motion-paused .animate-orbit-slow,
+.motion-paused .animate-pulse-soft {
+  animation-play-state: paused !important;
+}
+
+/* Scroll-driven reveal with IntersectionObserver fallback */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-block {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-block {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 36%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-block.reveal-pending {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+    .reveal-block.reveal-pending.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+/* Glass / Builder card surface */
+.builder-card {
+  background: linear-gradient(180deg, rgba(19, 29, 51, 0.72), rgba(13, 20, 36, 0.86));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.builder-card-hover {
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.builder-card-hover:hover {
+  border-color: rgba(255, 153, 0, 0.42);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 18px 40px -22px rgba(255, 153, 0, 0.32);
+}
+
+/* Native <dialog> modal transitions & scroll containment */
+dialog.sbg-dialog {
+  color: #f1f5f9;
+  background: #0D1424;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 1.25rem;
+  padding: 0;
+  max-width: min(92vw, 42rem);
+  width: 100%;
+  margin: auto;
+  box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.98);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out,
+    display,
+    overlay;
+  transition-behavior: allow-discrete;
+}
+
+dialog.sbg-dialog[open] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@starting-style {
+  dialog.sbg-dialog[open] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+}
+
+dialog.sbg-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.sbg-dialog::backdrop {
+  background: rgba(4, 7, 13, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 200ms ease-out, display, overlay;
+  transition-behavior: allow-discrete;
+}
+
+dialog.sbg-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.sbg-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.sbg-dialog,
+  dialog.sbg-dialog::backdrop {
+    transform: none;
+    transition: opacity 120ms ease;
+  }
+}
+
+/* Scrollbar styling for horizontal tablists */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab active underline using border (WCAG 1.4.1 / forced colors safe) */
+.sbg-tab {
+  position: relative;
+}
+.sbg-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2.5px solid var(--color-aws-amber);
+}
