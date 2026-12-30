@@ -28,7 +28,8 @@
 | 13 | GitHub Pages deployment workflow | `feat/github-pages-deploy` | `171ff0d` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` & promoted to `main` (`8fc65ce`) |
 | 14 | Re-theme to AWS Builder Center light palette & sharp corners | `feat/builder-center-theme` | `b81ffc4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 | 15 | Automate CI → promote clean `main` → GitHub Pages deploy | `fix/auto-cicd-pipeline` | `de48e7b` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed (`81d2bcd`) & auto-promoted to `main` (`77d6eb4`) |
-| 16 | Match exact live `builder.aws.com` dark theme & `0px` corners | `feat/builder-center-exact-theme` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 16 | Match exact live `builder.aws.com` dark theme & `0px` corners | `feat/builder-center-exact-theme` | `c724e98` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`33b3683`) |
+| 17 | Floating dual-theme switcher (`Tactile Zine` ↔ `Builder Grid`) | `feat/theme-switcher` | _pending_ | Done | `typecheck`, `1 file / 7 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -98,6 +99,12 @@
   - Strict **`0px` border radius** everywhere (zero `rounded-*` classes across all components).
   - Inverted `#FFFFFF` primary CTAs with `#080808` ink (hover `#FF6200`), vivid `#FF6200` hero/upcoming badges, `#B052FF` purple syntax keyword accents, pixel-block brand mark.
   - Calm regular-weight `h1` (`font-weight: 400`) + monospace `h2`/`h3`/badges (`JetBrains Mono`), `#topic-hashtags` in Learning Hub, flat zero-shadow, zero-blur UI.
+
+### Step 17 — Floating dual-theme switcher (`Tactile Zine` ↔ `Builder Grid`)
+- Added `src/components/ThemeSwitcher.tsx` (floating bottom-right button toggling `data-theme="zine"` ↔ `data-theme="builder"`), persisted in `localStorage` (`sbg-theme`) and shareable via `?theme=zine` or `?theme=builder`.
+- Added `src/components/BuilderTicker.tsx` (pausable `#FF6200` marquee ticker shown only in `Tactile Zine` mode) and a `2px` multi-color scroll-progress bar in `Navbar.tsx` (`zine-only`).
+- Styled `Tactile Zine` overrides in `src/index.css` preserving strict `0px` corners: bold `Space Grotesk` display headings, dot-matrix alternating bands (`bg-zine-dots`), hard-offset pressable shadows on buttons/console/tiles/dialogs, and a high-contrast `#FF6200` Join The Guild banner.
+- Added unit test in `src/App.test.tsx` covering live theme toggling.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

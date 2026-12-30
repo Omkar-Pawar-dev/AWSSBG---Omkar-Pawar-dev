@@ -54,7 +54,7 @@ export function Hero({ onOpenJoin }: HeroProps) {
               <button
                 type="button"
                 onClick={() => onOpenJoin('join')}
-                className="inline-flex cursor-pointer items-center gap-2 border border-white bg-white px-5 py-2 text-base font-medium text-[#080808] transition-colors hover:bg-[#FF6200] hover:border-[#FF6200]"
+                className="sbg-btn-primary inline-flex cursor-pointer items-center gap-2 border border-white bg-white px-5 py-2 text-base font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
               >
                 Join Our Community
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -62,7 +62,7 @@ export function Hero({ onOpenJoin }: HeroProps) {
 
               <a
                 href="#events"
-                className="inline-flex items-center gap-2 border border-[#3B3B3B] bg-[#080808] px-5 py-2 text-base font-medium text-white transition-colors hover:border-white hover:bg-[#121212]"
+                className="sbg-btn-secondary inline-flex items-center gap-2 border border-[#3B3B3B] bg-[#080808] px-5 py-2 text-base font-medium text-white hover:border-white hover:bg-[#121212]"
               >
                 <CalendarDays className="h-4 w-4 text-[#FF6200]" aria-hidden="true" />
                 Explore Events
@@ -102,7 +102,7 @@ export function Hero({ onOpenJoin }: HeroProps) {
           {/* Right: Sharp 0px Builder Terminal Console */}
           <div className="relative lg:col-span-5 flex items-center justify-center">
             <div className="w-full max-w-[440px] space-y-3">
-              <div className="border border-[#3B3B3B] bg-[#080808]">
+              <div className="sbg-console-shell border border-[#3B3B3B] bg-[#080808]">
                 <div className="flex items-center justify-between border-b border-[#3B3B3B] bg-[#121212] px-4 py-2.5">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="h-2.5 w-2.5 bg-[#FF6200]" />
