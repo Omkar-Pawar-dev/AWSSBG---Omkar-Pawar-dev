@@ -19,8 +19,8 @@
 | 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | `941bca0` | Done | `typecheck` | Local only |
 | 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | `2f401b1` | Done | `typecheck` | Local only |
 | 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | `d447a48` | Done | `typecheck` | Local only |
-| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | _committing_ | Done | `typecheck` | Local only |
-| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | — | Pending | — | Local only |
+| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | `db1e93a` | Done | `typecheck` | Local only |
+| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | _committing_ | Done | `typecheck` | Local only |
 | 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | — | Pending | — | Local only |
 | 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | — | Pending | — | Local only |
 | 11 | Full test suite, build check & log sync | `feat/final-verification` | — | Pending | — | Local only |
@@ -53,6 +53,10 @@
 
 ### Step 7 — Featured Events (Upcoming / Past filter tabs)
 - Built `EventsSection` (`src/components/EventsSection.tsx`) with accessible ARIA `tablist` (`Upcoming` / `Past` / `All Events`), underline indicator (WCAG 1.4.1 safe), status/date badges, `View Details`, and `Register` CTAs for upcoming events.
+
+### Step 8 — Learning Hub Preview & Student Project Showcase
+- Built `LearningHubSection` (`src/components/LearningHubSection.tsx`) covering AWS fundamentals, cloud roadmaps, technical tutorials, AWS service explanations, and certification resources + `Explore Learning Hub` CTA.
+- Built `ProjectsSection` (`src/components/ProjectsSection.tsx`) with category filter tabs (`All`, `Cloud`, `AI/ML`, `Web`, `DevOps`), tech tags, `View Project` dialog CTA, and `Explore All Projects` reset CTA.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
