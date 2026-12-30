@@ -63,10 +63,10 @@ export default function App() {
       : 'Join AWS SBG @ RMDSTIC';
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100">
+    <div className="min-h-screen bg-white text-[#080808]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#FF9900] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#080808] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
@@ -100,22 +100,22 @@ export default function App() {
       >
         {submitted ? (
           <div className="space-y-4 py-2">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/35 bg-emerald-500/15 text-emerald-300">
-              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#0D7A5F]/30 bg-[#EBF7F4] text-[#0D7A5F]">
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h2 className="font-display text-xl font-semibold text-white">
+            <h2 className="font-display text-xl font-semibold text-[#080808]">
               Preview captured for {name}
             </h2>
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#4B5563]">
               This is a UI preview — no data was sent to an external server yet. Once the
               official AWS SBG @ RMDSTIC launch form is connected, your interest in{' '}
-              <span className="text-amber-300 font-medium">{track}</span> will be submitted
+              <span className="font-semibold text-[#0073BB]">{track}</span> will be submitted
               directly.
             </p>
             <button
               type="button"
               onClick={closeModal}
-              className="cursor-pointer rounded-full bg-[#FF9900] px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#FFB84D]"
+              className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
             >
               Done
             </button>
@@ -123,17 +123,17 @@ export default function App() {
         ) : (
           <form onSubmit={handleJoinSubmit} className="space-y-4">
             {modal.type === 'join' && modal.prefillEvent && (
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
-                Event: <strong className="font-semibold text-white">{modal.prefillEvent}</strong>
+              <div className="rounded-md border border-[#0073BB]/25 bg-[#0073BB]/6 px-4 py-2.5 text-xs text-[#005A94]">
+                Event: <strong className="font-semibold text-[#080808]">{modal.prefillEvent}</strong>
               </div>
             )}
 
-            <p className="text-sm leading-relaxed text-slate-300">
+            <p className="text-sm leading-relaxed text-[#4B5563]">
               Preview registration experience for the Founding Chapter at RMDSTIC, Pune.
             </p>
 
             <div className="space-y-1.5">
-              <label htmlFor="sbg-name" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="sbg-name" className="block text-xs font-medium text-[#374151]">
                 Full Name
               </label>
               <input
@@ -143,12 +143,12 @@ export default function App() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF9900] focus:outline-none"
+                className="w-full rounded-md border border-[#C5CBD3] bg-white px-3.5 py-2 text-sm text-[#080808] placeholder:text-[#9CA3AF] focus:border-[#0073BB] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="sbg-email" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="sbg-email" className="block text-xs font-medium text-[#374151]">
                 College / Personal Email
               </label>
               <input
@@ -158,19 +158,19 @@ export default function App() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF9900] focus:outline-none"
+                className="w-full rounded-md border border-[#C5CBD3] bg-white px-3.5 py-2 text-sm text-[#080808] placeholder:text-[#9CA3AF] focus:border-[#0073BB] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="sbg-track" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="sbg-track" className="block text-xs font-medium text-[#374151]">
                 Track you&apos;re most excited about
               </label>
               <select
                 id="sbg-track"
                 value={track}
                 onChange={(e) => setTrack(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white focus:border-[#FF9900] focus:outline-none"
+                className="w-full rounded-md border border-[#C5CBD3] bg-white px-3.5 py-2 text-sm text-[#080808] focus:border-[#0073BB] focus:outline-none"
               >
                 <option>Cloud Computing &amp; AWS</option>
                 <option>AI &amp; Emerging Tech</option>
@@ -186,13 +186,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white"
+                className="cursor-pointer rounded-md border border-[#C5CBD3] bg-white px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#080808] hover:text-[#080808]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="cursor-pointer rounded-full bg-[#FF9900] px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-[#FFB84D]"
+                className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
               >
                 Preview Submit
               </button>
@@ -211,27 +211,27 @@ export default function App() {
       >
         {modal.type === 'event' && (
           <div className="space-y-4">
-            <div className="flex flex-wrap gap-4 text-xs text-slate-300">
+            <div className="flex flex-wrap gap-4 text-xs text-[#4B5563]">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4 text-[#FF9900]" aria-hidden="true" />
+                <CalendarDays className="h-4 w-4 text-[#0073BB]" aria-hidden="true" />
                 {modal.event.date} • {modal.event.time}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#0073BB]" aria-hidden="true" />
                 {modal.event.location}
               </span>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-300">{modal.event.description}</p>
+            <p className="text-sm leading-relaxed text-[#4B5563]">{modal.event.description}</p>
 
             <div className="space-y-2">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[#6B7280]">
                 What you&apos;ll cover
               </h2>
-              <ul className="space-y-2 text-sm text-slate-200">
+              <ul className="space-y-2 text-sm text-[#080808]">
                 {modal.event.details.map((detail) => (
                   <li key={detail} className="flex items-start gap-2">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9900]" aria-hidden="true" />
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#0073BB]" aria-hidden="true" />
                     <span>{detail}</span>
                   </li>
                 ))}
@@ -242,7 +242,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white"
+                className="cursor-pointer rounded-md border border-[#C5CBD3] bg-white px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#080808] hover:text-[#080808]"
               >
                 Close
               </button>
@@ -250,7 +250,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openJoin('join', modal.event.title)}
-                  className="cursor-pointer rounded-full bg-[#FF9900] px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-[#FFB84D]"
+                  className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
                 >
                   Register Interest
                 </button>
@@ -270,18 +270,18 @@ export default function App() {
       >
         {modal.type === 'project' && (
           <div className="space-y-4">
-            <p className="text-sm leading-relaxed text-slate-300">{modal.project.description}</p>
+            <p className="text-sm leading-relaxed text-[#4B5563]">{modal.project.description}</p>
             <div className="flex flex-wrap gap-2">
               {modal.project.tech.map((t) => (
                 <span
                   key={t}
-                  className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-xs text-sky-300"
+                  className="rounded border border-[#E1E1E1] bg-[#F9F9F9] px-2.5 py-1 font-mono text-xs text-[#005A94]"
                 >
                   {t}
                 </span>
               ))}
             </div>
-            <p className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-xs text-slate-400">
+            <p className="rounded-md border border-[#E1E1E1] bg-[#F9F9F9] px-4 py-3 text-xs text-[#4B5563]">
               Project repositories and live demo links will be linked here once the Founding
               Chapter showcase opens publicly.
             </p>
@@ -289,7 +289,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-full bg-[#FF9900] px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-[#FFB84D]"
+                className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
               >
                 Close
               </button>
@@ -310,14 +310,14 @@ export default function App() {
           {LEARNING_HUB.map((item, idx) => (
             <li
               key={item.id}
-              className="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3.5"
+              className="flex items-start gap-3 rounded-md border border-[#E1E1E1] bg-[#F9F9F9] p-3.5"
             >
-              <span className="font-mono text-xs font-semibold text-[#FF9900] pt-0.5">
+              <span className="font-mono text-xs font-semibold text-[#0073BB] pt-0.5">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <div>
-                <p className="font-semibold text-white">{item.title}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{item.description}</p>
+                <p className="font-semibold text-[#080808]">{item.title}</p>
+                <p className="mt-0.5 text-xs text-[#4B5563]">{item.description}</p>
               </div>
             </li>
           ))}
@@ -332,7 +332,7 @@ export default function App() {
         eyebrow="Founding Chapter • RMDSTIC, Pune"
         title="Chapter Roster Opens Soon"
       >
-        <div className="space-y-4 text-sm leading-relaxed text-slate-300">
+        <div className="space-y-4 text-sm leading-relaxed text-[#4B5563]">
           <p>
             We keep our chapter page strictly accurate — names, photos, and roles will be
             published once the Founding Leadership and Functional Builder Squads are officially
@@ -342,14 +342,14 @@ export default function App() {
             <button
               type="button"
               onClick={closeModal}
-              className="cursor-pointer rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white"
+              className="cursor-pointer rounded-md border border-[#C5CBD3] bg-white px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#080808] hover:text-[#080808]"
             >
               Close
             </button>
             <button
               type="button"
               onClick={() => openJoin('volunteer')}
-              className="cursor-pointer rounded-full bg-[#FF9900] px-5 py-2 text-sm font-semibold text-slate-950 hover:bg-[#FFB84D]"
+              className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
             >
               Become a Volunteer
             </button>
