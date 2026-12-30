@@ -18,8 +18,8 @@
 | 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | `ded08e3` | Done | `typecheck` | Local only |
 | 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | `941bca0` | Done | `typecheck` | Local only |
 | 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | `2f401b1` | Done | `typecheck` | Local only |
-| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | _committing_ | Done | `typecheck` | Local only |
-| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | — | Pending | — | Local only |
+| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | `d447a48` | Done | `typecheck` | Local only |
+| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | _committing_ | Done | `typecheck` | Local only |
 | 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | — | Pending | — | Local only |
 | 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | — | Pending | — | Local only |
 | 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | — | Pending | — | Local only |
@@ -50,6 +50,9 @@
 
 ### Step 6 — What We Do (7 Tracks) interactive section
 - Built `TracksSection` (`src/components/TracksSection.tsx`) with asymmetric bento layout showcasing all 7 tracks (Cloud Computing & AWS, AI & Emerging Tech, Technical Workshops, Hackathons & Technical Challenges, Project Development, Expert Sessions & Industry Interaction, Community Building & Collaboration).
+
+### Step 7 — Featured Events (Upcoming / Past filter tabs)
+- Built `EventsSection` (`src/components/EventsSection.tsx`) with accessible ARIA `tablist` (`Upcoming` / `Past` / `All Events`), underline indicator (WCAG 1.4.1 safe), status/date badges, `View Details`, and `Register` CTAs for upcoming events.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
