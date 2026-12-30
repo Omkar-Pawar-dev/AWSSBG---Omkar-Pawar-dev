@@ -1,0 +1,38 @@
+# AWS SBG @ RMDSTIC — Build Progress
+
+> Internal handover log kept on `dev` (excluded from public `main` on promotion).
+
+## Standing Policies
+- **Branching:** Never commit feature work directly to `dev` or `main`. Create `feat/...` or `fix/...` branches off `dev`, verify, commit, and merge `--no-ff` back into `dev`.
+- **Pushes:** Never push to `origin` without explicit user permission. Use `.\scripts\push-dev.ps1` and push one step at a time.
+- **Public `main`:** Keep `main` clean of internal logs (`PROGRESS.md`, `DECISIONS.md`, `USER_FLOWS.md`, `SPEC.md`, `.cursor/`, `scripts/push-dev.ps1`).
+- **Verification:** Run `npm run typecheck`, `npm run test`, and `npm run build` before merging every feature branch into `dev`.
+- **UI/UX & Stats:** Never fabricate live community numbers as verified facts — label placeholder/preview metrics clearly until official verified figures are provided.
+
+## Build Progress
+
+| Step | Feature / Scope | Branch | Commit | Status | Verification | Push / Promotion |
+|------|-----------------|--------|--------|--------|--------------|------------------|
+| 1 | Bootstrap repo, `dev` branch, CI/CD & handover logs | `feat/ci-cd-bootstrap` | _pending_ | In Progress | Git & workflow check | Local only |
+| 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | — | Pending | — | Local only |
+| 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | — | Pending | — | Local only |
+| 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | — | Pending | — | Local only |
+| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | — | Pending | — | Local only |
+| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | — | Pending | — | Local only |
+| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | — | Pending | — | Local only |
+| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | — | Pending | — | Local only |
+| 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | — | Pending | — | Local only |
+| 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | — | Pending | — | Local only |
+| 11 | Full test suite, build check & log sync | `feat/final-verification` | — | Pending | — | Local only |
+
+## Step Details
+
+### Step 1 — Bootstrap repo, `dev` branch, CI/CD & handover logs
+- Added `.gitignore`, clean `README.md`, `.github/workflows/ci.yml`, `.github/workflows/promote.yml`, and `scripts/push-dev.ps1`.
+- Initialized `PROGRESS.md`, `DECISIONS.md`, and `USER_FLOWS.md` on `dev`.
+
+## Future Evolution Agenda
+- `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
+- `[ACTIVE]` Connect Join / Register / Volunteer dialog submissions to a real backend or Google Form endpoint when ready.
+- `[ACTIVE]` Optional: clone/install bookmarked UI/UX skill repos from `ui-ux-resources` if deeper design tooling is desired (`Owl-Listener/designer-skills`, `varunk130/ai-ux-skill-library`, `nextlevelbuilder/ui-ux-pro-max-skill`).
+- `[ACTIVE]` Configure GitHub Pages or Vercel deployment once the hosting target is chosen.
