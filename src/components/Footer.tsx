@@ -6,18 +6,18 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-800/80 bg-[#050810] text-slate-300">
+    <footer className="border-t border-[#E1E1E1] bg-[#080808] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Branding */}
           <div className="lg:col-span-4 space-y-4">
-            <a href="#top" className="inline-flex items-center gap-3">
+            <a href="#top" className="inline-flex items-center gap-2.5">
               <BrandMark />
               <div className="leading-tight">
                 <span className="block font-display text-base font-bold text-white">
-                  AWS SBG <span className="text-[#FF9900]">@ RMDSTIC</span>
+                  AWS SBG <span className="text-[#44B9D6]">@ RMDSTIC</span>
                 </span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
                   Pune • Founding Chapter
                 </span>
               </div>
@@ -31,9 +31,9 @@ export function Footer() {
 
             <a
               href="mailto:awssbg.rmdstic@example.com"
-              className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-[#FFB84D] transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-slate-200 hover:text-[#44B9D6] transition-colors"
             >
-              <Mail className="h-4 w-4 text-[#FF9900]" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-[#44B9D6]" aria-hidden="true" />
               <span>contact@awssbg-rmdstic.org</span>
               <span className="font-mono text-[10px] text-slate-500">(placeholder)</span>
             </a>
@@ -41,7 +41,7 @@ export function Footer() {
 
           {/* Quick Nav */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
               Explore
             </h3>
             <ul className="space-y-2 text-sm">
@@ -57,7 +57,7 @@ export function Footer() {
 
           {/* Community & Socials */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
               Community
             </h3>
             <ul className="space-y-2 text-sm">
@@ -88,7 +88,7 @@ export function Footer() {
 
           {/* Official Links */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
               Campus &amp; AWS Links
             </h3>
             <ul className="space-y-2 text-sm">
@@ -109,7 +109,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} AWS Student Build Guild @ RMDSTIC, Pune. Community-led founding chapter
             concept preview.

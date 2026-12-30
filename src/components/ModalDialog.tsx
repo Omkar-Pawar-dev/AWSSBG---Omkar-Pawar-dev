@@ -77,15 +77,15 @@ export function ModalDialog({
         pressedOutsideRef.current = false;
       }}
     >
-      <div className="p-6 sm:p-7 space-y-5">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="p-6 space-y-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E1E1E1] pb-4">
           <div className="space-y-1">
             {eyebrow && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF9900]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0073BB]">
                 {eyebrow}
               </p>
             )}
-            <h1 id={titleId} className="font-display text-2xl font-bold text-white">
+            <h1 id={titleId} className="font-display text-xl font-bold text-[#080808] sm:text-2xl">
               {title}
             </h1>
           </div>
@@ -94,7 +94,7 @@ export function ModalDialog({
             <button
               type="submit"
               aria-label="Close dialog"
-              className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-700 bg-slate-900 p-2 text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
+              className="inline-flex cursor-pointer items-center justify-center rounded border border-[#E1E1E1] bg-white p-1.5 text-[#4B5563] transition-colors hover:border-[#080808] hover:text-[#080808]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

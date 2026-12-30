@@ -25,7 +25,8 @@
 | 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | `4d62010` | Done | `typecheck` | Pushed to `origin/dev` |
 | 11 | Full test suite, build check & log sync | `feat/final-verification` | `679346b` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` |
 | 12 | Ignore TypeScript build info cache | `fix/ignore-tsbuildinfo` | `f2e24a1` | Done | `git status` clean | Pushed to `origin/dev` |
-| 13 | GitHub Pages deployment workflow | `feat/github-pages-deploy` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 13 | GitHub Pages deployment workflow | `feat/github-pages-deploy` | `171ff0d` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` & promoted to `main` (`8fc65ce`) |
+| 14 | Re-theme to AWS Builder Center light palette & sharp corners | `feat/builder-center-theme` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -77,6 +78,12 @@
 ### Step 13 — GitHub Pages deployment workflow
 - Added `.github/workflows/deploy.yml` triggered on `push` to `main` and `workflow_dispatch` to run `npm ci`, `npm run typecheck`, `npm run test`, `npx vite build --base=/AWSSBG---Omkar-Pawar-dev/`, and deploy via `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`.
 - Keeps `vite.config.ts` root-relative (`/`) for local dev and alternative hosts (Vercel/Netlify).
+- Clean `main` branch created and pushed at `8fc65ce` (from `dev` `1932d75`).
+
+### Step 14 — Re-theme to AWS Builder Center light palette & sharp corners
+- Replaced the dark obsidian + glowing amber palette with the light-first AWS Builder Center palette (`#FFFFFF` bg, `#F9F9F9` surface, `#080808` ink, `#E1E1E1` hairline borders, `#0073BB` AWS Blue, `#44B9D6` cyan/teal, `#B052FF` purple accents) across `index.html`, `src/index.css`, `src/data/siteData.ts`, `src/App.tsx`, and all section components.
+- Removed `blur-3xl` radial neon glows, glassmorphism cards, and `rounded-xl`/`rounded-2xl`/`rounded-3xl`/pill buttons — standardized to crisp `rounded` (`4px`), `rounded-md` (`6px`), and `rounded-lg` (`8px`) corners.
+- Preserved a crisp dark `#0F1419` developer console panel in the Hero for contrast on the light canvas.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
