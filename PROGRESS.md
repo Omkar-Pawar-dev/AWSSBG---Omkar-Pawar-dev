@@ -26,7 +26,8 @@
 | 11 | Full test suite, build check & log sync | `feat/final-verification` | `679346b` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` |
 | 12 | Ignore TypeScript build info cache | `fix/ignore-tsbuildinfo` | `f2e24a1` | Done | `git status` clean | Pushed to `origin/dev` |
 | 13 | GitHub Pages deployment workflow | `feat/github-pages-deploy` | `171ff0d` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` & promoted to `main` (`8fc65ce`) |
-| 14 | Re-theme to AWS Builder Center light palette & sharp corners | `feat/builder-center-theme` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 14 | Re-theme to AWS Builder Center light palette & sharp corners | `feat/builder-center-theme` | `b81ffc4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 15 | Automate CI → promote clean `main` → GitHub Pages deploy | `fix/auto-cicd-pipeline` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -84,6 +85,10 @@
 - Replaced the dark obsidian + glowing amber palette with the light-first AWS Builder Center palette (`#FFFFFF` bg, `#F9F9F9` surface, `#080808` ink, `#E1E1E1` hairline borders, `#0073BB` AWS Blue, `#44B9D6` cyan/teal, `#B052FF` purple accents) across `index.html`, `src/index.css`, `src/data/siteData.ts`, `src/App.tsx`, and all section components.
 - Removed `blur-3xl` radial neon glows, glassmorphism cards, and `rounded-xl`/`rounded-2xl`/`rounded-3xl`/pill buttons — standardized to crisp `rounded` (`4px`), `rounded-md` (`6px`), and `rounded-lg` (`8px`) corners.
 - Preserved a crisp dark `#0F1419` developer console panel in the Hero for contrast on the light canvas.
+
+### Step 15 — Automate CI → promote clean `main` → GitHub Pages deploy
+- Updated `.github/workflows/ci.yml` so pushing `dev` runs strict `verify` (`npm ci`, `typecheck`, `test`, `build`) and automatically runs `promote` (`needs: verify`) to publish a clean, redacted snapshot of `dev` → `main` (excluding `PROGRESS.md`, `DECISIONS.md`, `USER_FLOWS.md`, `SPEC.md`, `.cursor`, `scripts/push-dev.ps1`).
+- Updated `.github/workflows/deploy.yml` to trigger automatically via `workflow_run` when `CI` succeeds on `dev` (since `GITHUB_TOKEN` pushes don't fire `on: push` workflows), as well as on `push` to `main` and `workflow_dispatch`. Always checks out `ref: main`, re-verifies, builds with `--base=/AWSSBG---Omkar-Pawar-dev/`, and deploys to GitHub Pages.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
