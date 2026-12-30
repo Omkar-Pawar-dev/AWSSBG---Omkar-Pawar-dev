@@ -13,8 +13,8 @@
 
 | Step | Feature / Scope | Branch | Commit | Status | Verification | Push / Promotion |
 |------|-----------------|--------|--------|--------|--------------|------------------|
-| 1 | Bootstrap repo, `dev` branch, CI/CD & handover logs | `feat/ci-cd-bootstrap` | _pending_ | In Progress | Git & workflow check | Local only |
-| 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | — | Pending | — | Local only |
+| 1 | Bootstrap repo, `dev` branch, CI/CD & handover logs | `feat/ci-cd-bootstrap` | `7e6163b` | Done | Git & workflow check | Local only |
+| 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | _committing_ | In Progress | `typecheck`, `1 file / 1 test`, `build` | Local only |
 | 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | — | Pending | — | Local only |
 | 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | — | Pending | — | Local only |
 | 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | — | Pending | — | Local only |
@@ -30,6 +30,10 @@
 ### Step 1 — Bootstrap repo, `dev` branch, CI/CD & handover logs
 - Added `.gitignore`, clean `README.md`, `.github/workflows/ci.yml`, `.github/workflows/promote.yml`, and `scripts/push-dev.ps1`.
 - Initialized `PROGRESS.md`, `DECISIONS.md`, and `USER_FLOWS.md` on `dev`.
+
+### Step 2 — Scaffold Vite + React + TypeScript + Tailwind + Vitest
+- Configured `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/vite-env.d.ts`, `src/test/setup.ts`, `src/main.tsx`, `src/index.css`, `src/App.tsx`, and smoke test `src/App.test.tsx`.
+- Verification: `typecheck` passed, `1 file / 1 test` passed, production `build` passed (`1.13s`).
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
