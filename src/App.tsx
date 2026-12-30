@@ -63,10 +63,10 @@ export default function App() {
       : 'Join AWS SBG @ RMDSTIC';
 
   return (
-    <div className="min-h-screen bg-white text-[#080808]">
+    <div className="min-h-screen bg-[#080808] text-[#F9F9F9]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#080808] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#080808]"
       >
         Skip to main content
       </a>
@@ -100,22 +100,22 @@ export default function App() {
       >
         {submitted ? (
           <div className="space-y-4 py-2">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#0D7A5F]/30 bg-[#EBF7F4] text-[#0D7A5F]">
+            <div className="inline-flex h-11 w-11 items-center justify-center border border-[#34D399]/50 bg-[#242424] text-[#34D399]">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h2 className="font-display text-xl font-semibold text-[#080808]">
+            <h2 className="font-mono text-xl font-normal text-white">
               Preview captured for {name}
             </h2>
-            <p className="text-sm leading-relaxed text-[#4B5563]">
+            <p className="text-sm leading-relaxed text-[#A3A3A3]">
               This is a UI preview — no data was sent to an external server yet. Once the
               official AWS SBG @ RMDSTIC launch form is connected, your interest in{' '}
-              <span className="font-semibold text-[#0073BB]">{track}</span> will be submitted
+              <span className="font-mono text-[#FF6200]">{track}</span> will be submitted
               directly.
             </p>
             <button
               type="button"
               onClick={closeModal}
-              className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
+              className="cursor-pointer border border-white bg-white px-5 py-2 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
             >
               Done
             </button>
@@ -123,17 +123,17 @@ export default function App() {
         ) : (
           <form onSubmit={handleJoinSubmit} className="space-y-4">
             {modal.type === 'join' && modal.prefillEvent && (
-              <div className="rounded-md border border-[#0073BB]/25 bg-[#0073BB]/6 px-4 py-2.5 text-xs text-[#005A94]">
-                Event: <strong className="font-semibold text-[#080808]">{modal.prefillEvent}</strong>
+              <div className="border border-[#FF6200]/50 bg-[#242424] px-4 py-2.5 font-mono text-xs text-[#F9F9F9]">
+                Event: <strong className="font-medium text-[#FF6200]">{modal.prefillEvent}</strong>
               </div>
             )}
 
-            <p className="text-sm leading-relaxed text-[#4B5563]">
+            <p className="text-sm leading-relaxed text-[#A3A3A3]">
               Preview registration experience for the Founding Chapter at RMDSTIC, Pune.
             </p>
 
             <div className="space-y-1.5">
-              <label htmlFor="sbg-name" className="block text-xs font-medium text-[#374151]">
+              <label htmlFor="sbg-name" className="block font-mono text-xs uppercase tracking-wider text-[#F9F9F9]">
                 Full Name
               </label>
               <input
@@ -143,12 +143,12 @@ export default function App() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full rounded-md border border-[#C5CBD3] bg-white px-3.5 py-2 text-sm text-[#080808] placeholder:text-[#9CA3AF] focus:border-[#0073BB] focus:outline-none"
+                className="w-full border border-[#3B3B3B] bg-[#080808] px-3.5 py-2 text-sm text-white placeholder:text-[#737373] focus:border-white focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="sbg-email" className="block text-xs font-medium text-[#374151]">
+              <label htmlFor="sbg-email" className="block font-mono text-xs uppercase tracking-wider text-[#F9F9F9]">
                 College / Personal Email
               </label>
               <input
@@ -158,19 +158,19 @@ export default function App() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-md border border-[#C5CBD3] bg-white px-3.5 py-2 text-sm text-[#080808] placeholder:text-[#9CA3AF] focus:border-[#0073BB] focus:outline-none"
+                className="w-full border border-[#3B3B3B] bg-[#080808] px-3.5 py-2 text-sm text-white placeholder:text-[#737373] focus:border-white focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="sbg-track" className="block text-xs font-medium text-[#374151]">
+              <label htmlFor="sbg-track" className="block font-mono text-xs uppercase tracking-wider text-[#F9F9F9]">
                 Track you&apos;re most excited about
               </label>
               <select
                 id="sbg-track"
                 value={track}
                 onChange={(e) => setTrack(e.target.value)}
-                className="w-full rounded-md border border-[#C5CBD3] bg-white px-3.5 py-2 text-sm text-[#080808] focus:border-[#0073BB] focus:outline-none"
+                className="w-full border border-[#3B3B3B] bg-[#080808] px-3.5 py-2 text-sm text-white focus:border-white focus:outline-none"
               >
                 <option>Cloud Computing &amp; AWS</option>
                 <option>AI &amp; Emerging Tech</option>
@@ -186,13 +186,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-md border border-[#C5CBD3] bg-white px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#080808] hover:text-[#080808]"
+                className="cursor-pointer border border-[#3B3B3B] bg-[#080808] px-4 py-2 text-sm font-medium text-[#A3A3A3] hover:border-white hover:text-white"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
+                className="cursor-pointer border border-white bg-white px-5 py-2 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
               >
                 Preview Submit
               </button>
@@ -211,27 +211,27 @@ export default function App() {
       >
         {modal.type === 'event' && (
           <div className="space-y-4">
-            <div className="flex flex-wrap gap-4 text-xs text-[#4B5563]">
+            <div className="flex flex-wrap gap-4 font-mono text-xs text-[#A3A3A3]">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4 text-[#0073BB]" aria-hidden="true" />
+                <CalendarDays className="h-4 w-4 text-[#FF6200]" aria-hidden="true" />
                 {modal.event.date} • {modal.event.time}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#0073BB]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#44B9D6]" aria-hidden="true" />
                 {modal.event.location}
               </span>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#4B5563]">{modal.event.description}</p>
+            <p className="text-sm leading-relaxed text-[#A3A3A3]">{modal.event.description}</p>
 
             <div className="space-y-2">
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[#6B7280]">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-[#A3A3A3]">
                 What you&apos;ll cover
               </h2>
-              <ul className="space-y-2 text-sm text-[#080808]">
+              <ul className="space-y-2 text-sm text-[#F9F9F9]">
                 {modal.event.details.map((detail) => (
                   <li key={detail} className="flex items-start gap-2">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#0073BB]" aria-hidden="true" />
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6200]" aria-hidden="true" />
                     <span>{detail}</span>
                   </li>
                 ))}
@@ -242,7 +242,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-md border border-[#C5CBD3] bg-white px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#080808] hover:text-[#080808]"
+                className="cursor-pointer border border-[#3B3B3B] bg-[#080808] px-4 py-2 text-sm font-medium text-[#A3A3A3] hover:border-white hover:text-white"
               >
                 Close
               </button>
@@ -250,7 +250,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openJoin('join', modal.event.title)}
-                  className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
+                  className="cursor-pointer border border-white bg-white px-5 py-2 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
                 >
                   Register Interest
                 </button>
@@ -270,18 +270,18 @@ export default function App() {
       >
         {modal.type === 'project' && (
           <div className="space-y-4">
-            <p className="text-sm leading-relaxed text-[#4B5563]">{modal.project.description}</p>
+            <p className="text-sm leading-relaxed text-[#A3A3A3]">{modal.project.description}</p>
             <div className="flex flex-wrap gap-2">
               {modal.project.tech.map((t) => (
                 <span
                   key={t}
-                  className="rounded border border-[#E1E1E1] bg-[#F9F9F9] px-2.5 py-1 font-mono text-xs text-[#005A94]"
+                  className="bg-[#242424] px-2.5 py-1 font-mono text-xs text-[#F9F9F9]"
                 >
                   {t}
                 </span>
               ))}
             </div>
-            <p className="rounded-md border border-[#E1E1E1] bg-[#F9F9F9] px-4 py-3 text-xs text-[#4B5563]">
+            <p className="border border-[#3B3B3B] bg-[#121212] px-4 py-3 font-mono text-xs text-[#A3A3A3]">
               Project repositories and live demo links will be linked here once the Founding
               Chapter showcase opens publicly.
             </p>
@@ -289,7 +289,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
+                className="cursor-pointer border border-white bg-white px-5 py-2 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
               >
                 Close
               </button>
@@ -306,18 +306,18 @@ export default function App() {
         eyebrow="Learning Hub • Preview"
         title="Recommended Builder Path"
       >
-        <ol className="space-y-3 text-sm">
+        <ol className="space-y-px bg-[#3B3B3B] border border-[#3B3B3B] text-sm">
           {LEARNING_HUB.map((item, idx) => (
             <li
               key={item.id}
-              className="flex items-start gap-3 rounded-md border border-[#E1E1E1] bg-[#F9F9F9] p-3.5"
+              className="flex items-start gap-3 bg-[#080808] p-3.5"
             >
-              <span className="font-mono text-xs font-semibold text-[#0073BB] pt-0.5">
+              <span className="font-mono text-xs text-[#FF6200] pt-0.5">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <div>
-                <p className="font-semibold text-[#080808]">{item.title}</p>
-                <p className="mt-0.5 text-xs text-[#4B5563]">{item.description}</p>
+                <p className="font-mono font-normal text-white">{item.title}</p>
+                <p className="mt-0.5 text-xs text-[#A3A3A3]">{item.description}</p>
               </div>
             </li>
           ))}
@@ -332,7 +332,7 @@ export default function App() {
         eyebrow="Founding Chapter • RMDSTIC, Pune"
         title="Chapter Roster Opens Soon"
       >
-        <div className="space-y-4 text-sm leading-relaxed text-[#4B5563]">
+        <div className="space-y-4 text-sm leading-relaxed text-[#A3A3A3]">
           <p>
             We keep our chapter page strictly accurate — names, photos, and roles will be
             published once the Founding Leadership and Functional Builder Squads are officially
@@ -342,14 +342,14 @@ export default function App() {
             <button
               type="button"
               onClick={closeModal}
-              className="cursor-pointer rounded-md border border-[#C5CBD3] bg-white px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#080808] hover:text-[#080808]"
+              className="cursor-pointer border border-[#3B3B3B] bg-[#080808] px-4 py-2 text-sm font-medium text-[#A3A3A3] hover:border-white hover:text-white"
             >
               Close
             </button>
             <button
               type="button"
               onClick={() => openJoin('volunteer')}
-              className="cursor-pointer rounded-md bg-[#080808] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0073BB]"
+              className="cursor-pointer border border-white bg-white px-5 py-2 text-sm font-medium text-[#080808] hover:bg-[#FF6200] hover:border-[#FF6200]"
             >
               Become a Volunteer
             </button>

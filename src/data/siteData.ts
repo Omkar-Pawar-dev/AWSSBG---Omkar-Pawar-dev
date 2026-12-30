@@ -101,7 +101,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'Core Infrastructure & Serverless',
     description: 'Master IAM, VPC, EC2, S3, Lambda, API Gateway, and DynamoDB through live sandboxes and architecture breakdowns.',
     icon: 'cloud',
-    accent: 'border-[#0073BB]/30 bg-[#0073BB]/8 text-[#0073BB]',
+    accent: 'border-[#FF6200]/60 bg-[#242424] text-[#FF6200]',
     highlights: ['Foundational AWS Labs', 'Well-Architected Patterns', 'Cost-Safe Free Tier Builds'],
   },
   {
@@ -110,7 +110,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'GenAI, ML Ops & Applied Systems',
     description: 'Explore Amazon Bedrock, RAG pipelines, prompt engineering, computer vision, and responsible AI workflows built by students.',
     icon: 'sparkles',
-    accent: 'border-[#B052FF]/30 bg-[#B052FF]/8 text-[#8A2BE2]',
+    accent: 'border-[#B052FF]/60 bg-[#242424] text-[#B052FF]',
     highlights: ['Applied GenAI Demos', 'ML Deployment Basics', 'Cloud + AI Mini-Sprints'],
   },
   {
@@ -119,7 +119,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'Build-Along Campus Sessions',
     description: 'Zero-fluff, laptop-open labs where every attendee ships a working endpoint, static site, CI/CD pipeline, or container by session end.',
     icon: 'wrench',
-    accent: 'border-[#0D7A5F]/30 bg-[#0D7A5F]/8 text-[#0D7A5F]',
+    accent: 'border-[#34D399]/60 bg-[#242424] text-[#34D399]',
     highlights: ['Step-by-Step Guided Labs', 'Peer Mentors in Room', 'Take-Home Repos'],
   },
   {
@@ -128,7 +128,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'Ship Under Real Constraints',
     description: 'Weekend sprints, architecture design challenges, capture-the-flag cloud quests, and inter-college demo days.',
     icon: 'trophy',
-    accent: 'border-[#080808]/20 bg-[#080808]/6 text-[#080808]',
+    accent: 'border-[#FFFFFF]/40 bg-[#242424] text-[#FFFFFF]',
     highlights: ['Team Matchmaking', 'Mentor Checkpoints', 'Live Demo Judging'],
   },
   {
@@ -137,7 +137,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'Real Repos, Real Users',
     description: 'Small cross-functional squads turn campus problems into deployed open-source apps with real Git workflows, testing, and CI/CD.',
     icon: 'code',
-    accent: 'border-[#0073BB]/30 bg-[#44B9D6]/12 text-[#005A94]',
+    accent: 'border-[#44B9D6]/60 bg-[#242424] text-[#44B9D6]',
     highlights: ['Code Reviews & PRs', 'Automated Pipelines', 'Portfolio Case Studies'],
   },
   {
@@ -146,7 +146,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'Practitioners & Career Stories',
     description: 'Candid AMAs, architecture teardowns, and resume/interview clinics with AWS Community Builders, engineers, and alumni.',
     icon: 'mic',
-    accent: 'border-[#B052FF]/25 bg-[#B052FF]/8 text-[#7E22CE]',
+    accent: 'border-[#B052FF]/50 bg-[#242424] text-[#D8B4FE]',
     highlights: ['Real Production Stories', 'Certification Guidance', 'Open Q&A Clinics'],
   },
   {
@@ -155,7 +155,7 @@ export const TRACKS: TrackItem[] = [
     subtitle: 'Builders Helping Builders',
     description: 'Peer study circles, beginner-friendly onboarding, cross-branch collaboration, and Pune-wide developer ecosystem connections.',
     icon: 'users',
-    accent: 'border-[#44B9D6]/40 bg-[#44B9D6]/12 text-[#0E7490]',
+    accent: 'border-[#44B9D6]/50 bg-[#242424] text-[#44B9D6]',
     highlights: ['Study Jams & Show-and-Tell', 'Cross-Year Mentorship', 'Inclusive Onboarding'],
   },
 ];
@@ -175,7 +175,7 @@ export const FEATURED_EVENTS: EventItem[] = [
       'Live mini-demo: deploying a student portfolio on cloud infrastructure',
       'Open call for core contributors, speakers, and project squads',
     ],
-    bannerGradient: 'from-[#0073BB]/12 via-[#44B9D6]/10 to-[#F9F9F9]',
+    bannerGradient: 'from-[#FF6200]/20 via-[#121212] to-[#080808]',
   },
   {
     id: 'cloud-101-lab',
@@ -191,7 +191,7 @@ export const FEATURED_EVENTS: EventItem[] = [
       'Building and testing a simple REST endpoint with Lambda',
       'Troubleshooting logs and reading CloudWatch metrics',
     ],
-    bannerGradient: 'from-[#44B9D6]/16 via-[#0073BB]/8 to-[#F9F9F9]',
+    bannerGradient: 'from-[#44B9D6]/18 via-[#121212] to-[#080808]',
   },
   {
     id: 'genai-sprint',
@@ -207,7 +207,7 @@ export const FEATURED_EVENTS: EventItem[] = [
       'Mentor office hours covering cloud hosting and AI APIs',
       '5-minute live demos with peer feedback',
     ],
-    bannerGradient: 'from-[#B052FF]/12 via-[#44B9D6]/8 to-[#F9F9F9]',
+    bannerGradient: 'from-[#B052FF]/20 via-[#121212] to-[#080808]',
   },
   {
     id: 'founding-planning-sync',
@@ -223,7 +223,7 @@ export const FEATURED_EVENTS: EventItem[] = [
       'Established transparent community norms and verified-stats policy',
       'Mapped initial semester workshops and certification study circles',
     ],
-    bannerGradient: 'from-[#0D7A5F]/12 via-[#44B9D6]/8 to-[#F9F9F9]',
+    bannerGradient: 'from-[#34D399]/18 via-[#121212] to-[#080808]',
   },
 ];
 
@@ -283,7 +283,7 @@ export const STUDENT_PROJECTS: ProjectItem[] = [
     description: 'A starter template with budget guardrails, IAM policies, and a simple serverless API blueprint for first-time builders.',
     tech: ['AWS Lambda', 'IAM', 'TypeScript', 'IaC'],
     builders: 'Founding Guild • Open Squad',
-    gradient: 'from-[#0073BB]/12 via-[#F9F9F9] to-[#F3F4F6]',
+    gradient: 'from-[#FF6200]/18 via-[#121212] to-[#080808]',
   },
   {
     id: 'notes-rag-helper',
@@ -292,7 +292,7 @@ export const STUDENT_PROJECTS: ProjectItem[] = [
     description: 'Concept project exploring document chunking and citation-backed answers over semester syllabus PDFs.',
     tech: ['Python', 'Embeddings', 'FastAPI', 'Vector DB'],
     builders: 'AI Track • Concept Preview',
-    gradient: 'from-[#B052FF]/12 via-[#F9F9F9] to-[#F3F4F6]',
+    gradient: 'from-[#B052FF]/18 via-[#121212] to-[#080808]',
   },
   {
     id: 'sbg-chapter-portal',
@@ -301,7 +301,7 @@ export const STUDENT_PROJECTS: ProjectItem[] = [
     description: 'This very community portal — built with React, TypeScript, Tailwind CSS, native dialogs, and automated CI/CD.',
     tech: ['React 19', 'TypeScript', 'Tailwind v4', 'GitHub Actions'],
     builders: 'Web & Platform Squad',
-    gradient: 'from-[#44B9D6]/15 via-[#F9F9F9] to-[#F3F4F6]',
+    gradient: 'from-[#44B9D6]/18 via-[#121212] to-[#080808]',
   },
   {
     id: 'ci-template-pack',
@@ -310,7 +310,7 @@ export const STUDENT_PROJECTS: ProjectItem[] = [
     description: 'Reusable GitHub Actions checks for linting, testing, and clean branch promotion designed for college project teams.',
     tech: ['GitHub Actions', 'Vitest', 'Docker', 'PowerShell'],
     builders: 'DevOps Track • Concept Preview',
-    gradient: 'from-[#080808]/10 via-[#F9F9F9] to-[#F3F4F6]',
+    gradient: 'from-[#3B3B3B]/40 via-[#121212] to-[#080808]',
   },
 ];
 
@@ -322,7 +322,7 @@ export const CHAPTER_ROLES: ChapterRole[] = [
     team: 'Chapter Leadership',
     focus: 'Sets builder culture, tracks, partnerships, and chapter roadmap.',
     initials: 'CL',
-    accent: 'bg-[#080808] text-white',
+    accent: 'bg-[#FF6200] text-[#080808]',
   },
   {
     id: 'core-leadership',
@@ -331,7 +331,7 @@ export const CHAPTER_ROLES: ChapterRole[] = [
     team: 'Core Team',
     focus: 'Coordinates workshops, speaker outreach, event logistics, and community health.',
     initials: 'CT',
-    accent: 'bg-[#0073BB] text-white',
+    accent: 'bg-[#B052FF] text-[#080808]',
   },
   {
     id: 'functional-teams',
@@ -340,7 +340,7 @@ export const CHAPTER_ROLES: ChapterRole[] = [
     team: 'Specialist Squads',
     focus: 'Hands-on squads owning labs, project repos, visual identity, and storytelling.',
     initials: 'FT',
-    accent: 'bg-[#B052FF] text-white',
+    accent: 'bg-[#44B9D6] text-[#080808]',
   },
   {
     id: 'community-members',
@@ -349,7 +349,7 @@ export const CHAPTER_ROLES: ChapterRole[] = [
     team: 'All Years & Branches',
     focus: 'Anyone curious enough to open a terminal, ask a question, and ship something real.',
     initials: 'SB',
-    accent: 'bg-[#0D7A5F] text-white',
+    accent: 'bg-[#34D399] text-[#080808]',
   },
 ];
 
