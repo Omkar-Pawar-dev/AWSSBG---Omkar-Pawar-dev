@@ -8,3 +8,4 @@
 | D-004 | Honest stats & clearly labeled preview data | Because verified founding-chapter numbers aren't live yet, Community Stats displays founding-chapter milestone placeholders labeled clearly as *"Founding Chapter • Live counts update post-launch"*. |
 | D-005 | Native `<dialog>` for Event Details, Project Details, and Join/Register modals | Built-in top-layer focus trapping, `Esc` dismissal, backdrop light-dismiss, and smooth `@starting-style` transitions with zero heavy modal dependencies. |
 | D-006 | Accessible ARIA Tabs (`role="tablist"`) for Featured Events (`Upcoming` / `Past`) and Track/Project filtering | Supports keyboard navigation, animated active underline indicator, and clean mobile scrolling. |
+| D-007 | GitHub Pages via `.github/workflows/deploy.yml` using `npx vite build --base=/AWSSBG---Omkar-Pawar-dev/` | Free tier with no credit card required; keeps `vite.config.ts` root-relative for local dev and alternative hosts (Vercel/Netlify). |

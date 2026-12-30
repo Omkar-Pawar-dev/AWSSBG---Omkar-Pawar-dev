@@ -13,17 +13,19 @@
 
 | Step | Feature / Scope | Branch | Commit | Status | Verification | Push / Promotion |
 |------|-----------------|--------|--------|--------|--------------|------------------|
-| 1 | Bootstrap repo, `dev` branch, CI/CD & handover logs | `feat/ci-cd-bootstrap` | `7e6163b` | Done | Git & workflow check | Local only |
-| 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | `527a4aa` | Done | `typecheck`, `1 file / 1 test`, `build` | Local only |
-| 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | `ded08e3` | Done | `typecheck` | Local only |
-| 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | `941bca0` | Done | `typecheck` | Local only |
-| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | `2f401b1` | Done | `typecheck` | Local only |
-| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | `d447a48` | Done | `typecheck` | Local only |
-| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | `db1e93a` | Done | `typecheck` | Local only |
-| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | `105e22b` | Done | `typecheck` | Local only |
-| 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | `6fde276` | Done | `typecheck` | Local only |
-| 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | `4d62010` | Done | `typecheck` | Local only |
-| 11 | Full test suite, build check & log sync | `feat/final-verification` | _merged_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 1 | Bootstrap repo, `dev` branch, CI/CD & handover logs | `feat/ci-cd-bootstrap` | `7e6163b` | Done | Git & workflow check | Pushed to `origin/dev` |
+| 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | `527a4aa` | Done | `typecheck`, `1 file / 1 test`, `build` | Pushed to `origin/dev` |
+| 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | `ded08e3` | Done | `typecheck` | Pushed to `origin/dev` |
+| 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | `941bca0` | Done | `typecheck` | Pushed to `origin/dev` |
+| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | `2f401b1` | Done | `typecheck` | Pushed to `origin/dev` |
+| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | `d447a48` | Done | `typecheck` | Pushed to `origin/dev` |
+| 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | `db1e93a` | Done | `typecheck` | Pushed to `origin/dev` |
+| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | `105e22b` | Done | `typecheck` | Pushed to `origin/dev` |
+| 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | `6fde276` | Done | `typecheck` | Pushed to `origin/dev` |
+| 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | `4d62010` | Done | `typecheck` | Pushed to `origin/dev` |
+| 11 | Full test suite, build check & log sync | `feat/final-verification` | `679346b` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` |
+| 12 | Ignore TypeScript build info cache | `fix/ignore-tsbuildinfo` | `f2e24a1` | Done | `git status` clean | Pushed to `origin/dev` |
+| 13 | GitHub Pages deployment workflow | `feat/github-pages-deploy` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -69,8 +71,15 @@
 - Expanded `src/App.test.tsx` to verify hero headline/CTAs, motion pause toggle, all 7 tracks, Upcoming/Past event tabs, DevOps project filter, and native `<dialog>` Join preview form submission.
 - Verification: `typecheck` passed, `1 file / 6 tests` passed, production `build` passed (`2.83s`).
 
+### Step 12 — Ignore TypeScript build info cache
+- Added `*.tsbuildinfo` to `.gitignore` (`f2e24a1`, merged as `6f9f68b`, synced to `origin/dev`).
+
+### Step 13 — GitHub Pages deployment workflow
+- Added `.github/workflows/deploy.yml` triggered on `push` to `main` and `workflow_dispatch` to run `npm ci`, `npm run typecheck`, `npm run test`, `npx vite build --base=/AWSSBG---Omkar-Pawar-dev/`, and deploy via `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`.
+- Keeps `vite.config.ts` root-relative (`/`) for local dev and alternative hosts (Vercel/Netlify).
+
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
 - `[ACTIVE]` Connect Join / Register / Volunteer dialog submissions to a real backend or Google Form endpoint when ready.
 - `[ACTIVE]` Optional: clone/install bookmarked UI/UX skill repos from `ui-ux-resources` if deeper design tooling is desired (`Owl-Listener/designer-skills`, `varunk130/ai-ux-skill-library`, `nextlevelbuilder/ui-ux-pro-max-skill`).
-- `[ACTIVE]` Configure GitHub Pages or Vercel deployment once the hosting target is chosen.
+- `[ACTIVE]` Enable GitHub Pages (Source: GitHub Actions) in repo settings and promote `dev` → `main` via `.github/workflows/promote.yml`.
