@@ -17,8 +17,8 @@
 | 2 | Scaffold Vite + React + TypeScript + Tailwind + Vitest | `feat/vite-scaffold` | `527a4aa` | Done | `typecheck`, `1 file / 1 test`, `build` | Local only |
 | 3 | Design system, AWS SBG tokens & motion utilities | `feat/design-system` | `ded08e3` | Done | `typecheck` | Local only |
 | 4 | Navbar (mobile drawer) & Hero section | `feat/navbar-hero` | `941bca0` | Done | `typecheck` | Local only |
-| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | _committing_ | Done | `typecheck` | Local only |
-| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | — | Pending | — | Local only |
+| 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | `2f401b1` | Done | `typecheck` | Local only |
+| 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | _committing_ | Done | `typecheck` | Local only |
 | 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | — | Pending | — | Local only |
 | 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | — | Pending | — | Local only |
 | 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | — | Pending | — | Local only |
@@ -47,6 +47,9 @@
 ### Step 5 — Community Stats & Intro to AWS SBG sections
 - Built `CommunityStats` (`src/components/CommunityStats.tsx`) with 6 Founding Chapter metrics clearly marked as verified-only post-launch placeholders.
 - Built `IntroSection` (`src/components/IntroSection.tsx`) highlighting why AWS SBG started, founding chapter identity, student builder outcomes, and an About / Membership CTA.
+
+### Step 6 — What We Do (7 Tracks) interactive section
+- Built `TracksSection` (`src/components/TracksSection.tsx`) with asymmetric bento layout showcasing all 7 tracks (Cloud Computing & AWS, AI & Emerging Tech, Technical Workshops, Hackathons & Technical Challenges, Project Development, Expert Sessions & Industry Interaction, Community Building & Collaboration).
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
