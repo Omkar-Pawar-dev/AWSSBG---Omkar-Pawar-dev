@@ -7,34 +7,36 @@ export function CommunityStats() {
     <section
       id="stats"
       aria-labelledby="stats-heading"
-      className="border-b border-[#E1E1E1] bg-[#F9F9F9] py-10"
+      className="border-b border-[#3B3B3B] bg-[#080808] py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2
               id="stats-heading"
-              className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#4B5563]"
+              className="font-mono text-xs uppercase tracking-[0.16em] text-[#A3A3A3]"
             >
               Community Snapshot
             </h2>
-            <p className="inline-flex items-center gap-1.5 rounded border border-[#0D7A5F]/25 bg-[#EBF7F4] px-2.5 py-1 font-mono text-[11px] text-[#0D7A5F]">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="inline-flex items-center gap-1.5 bg-[#242424] px-2.5 py-1 font-mono text-xs text-[#F9F9F9]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
               Verified numbers only — live counts publish after launch
             </p>
           </div>
 
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <dl className="grid grid-cols-2 gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-3 lg:grid-cols-6">
             {COMMUNITY_STATS.map((stat) => (
               <div
                 key={stat.id}
-                className="builder-card rounded-md p-4 transition-colors hover:border-[#0073BB]"
+                className="bg-[#080808] p-4 transition-colors hover:bg-[#121212]"
               >
-                <dt className="text-xs font-medium text-[#4B5563]">{stat.label}</dt>
-                <dd className="mt-1.5 font-display text-2xl font-bold text-[#080808] sm:text-3xl">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
+                  {stat.label}
+                </dt>
+                <dd className="mt-2 font-mono text-2xl font-normal text-white sm:text-3xl">
                   {stat.value}
                 </dd>
-                <p className="mt-1 font-mono text-[10px] text-[#6B7280]">{stat.note}</p>
+                <p className="mt-1 font-mono text-[10px] text-[#737373]">{stat.note}</p>
               </div>
             ))}
           </dl>

@@ -27,7 +27,8 @@
 | 12 | Ignore TypeScript build info cache | `fix/ignore-tsbuildinfo` | `f2e24a1` | Done | `git status` clean | Pushed to `origin/dev` |
 | 13 | GitHub Pages deployment workflow | `feat/github-pages-deploy` | `171ff0d` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed to `origin/dev` & promoted to `main` (`8fc65ce`) |
 | 14 | Re-theme to AWS Builder Center light palette & sharp corners | `feat/builder-center-theme` | `b81ffc4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
-| 15 | Automate CI → promote clean `main` → GitHub Pages deploy | `fix/auto-cicd-pipeline` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 15 | Automate CI → promote clean `main` → GitHub Pages deploy | `fix/auto-cicd-pipeline` | `de48e7b` | Done | `typecheck`, `1 file / 6 tests`, `build` | Pushed (`81d2bcd`) & auto-promoted to `main` (`77d6eb4`) |
+| 16 | Match exact live `builder.aws.com` dark theme & `0px` corners | `feat/builder-center-exact-theme` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -89,6 +90,14 @@
 ### Step 15 — Automate CI → promote clean `main` → GitHub Pages deploy
 - Updated `.github/workflows/ci.yml` so pushing `dev` runs strict `verify` (`npm ci`, `typecheck`, `test`, `build`) and automatically runs `promote` (`needs: verify`) to publish a clean, redacted snapshot of `dev` → `main` (excluding `PROGRESS.md`, `DECISIONS.md`, `USER_FLOWS.md`, `SPEC.md`, `.cursor`, `scripts/push-dev.ps1`).
 - Updated `.github/workflows/deploy.yml` to trigger automatically via `workflow_run` when `CI` succeeds on `dev` (since `GITHUB_TOKEN` pushes don't fire `on: push` workflows), as well as on `push` to `main` and `workflow_dispatch`. Always checks out `ref: main`, re-verifies, builds with `--base=/AWSSBG---Omkar-Pawar-dev/`, and deploys to GitHub Pages.
+- Confirmed live end-to-end promotion: `origin/dev` `81d2bcd` auto-promoted clean `origin/main` `77d6eb4`.
+
+### Step 16 — Match exact live `builder.aws.com` dark theme & `0px` corners
+- Inspected live `https://builder.aws.com/` in Chrome via `browser` subagent (`get_css_styles` + screenshots) and replaced the earlier light theme guess with the real live Builder Center tokens:
+  - Pure `#080808` dark canvas, `#3B3B3B` hairline grid dividers, `#242424` secondary badges, `#F9F9F9` / `#F5F5F5` text.
+  - Strict **`0px` border radius** everywhere (zero `rounded-*` classes across all components).
+  - Inverted `#FFFFFF` primary CTAs with `#080808` ink (hover `#FF6200`), vivid `#FF6200` hero/upcoming badges, `#B052FF` purple syntax keyword accents, pixel-block brand mark.
+  - Calm regular-weight `h1` (`font-weight: 400`) + monospace `h2`/`h3`/badges (`JetBrains Mono`), `#topic-hashtags` in Learning Hub, flat zero-shadow, zero-blur UI.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

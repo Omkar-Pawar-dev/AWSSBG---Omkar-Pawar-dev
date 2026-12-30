@@ -78,14 +78,14 @@ export function ModalDialog({
       }}
     >
       <div className="p-6 space-y-5">
-        <div className="flex items-start justify-between gap-4 border-b border-[#E1E1E1] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#3B3B3B] pb-4">
           <div className="space-y-1">
             {eyebrow && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0073BB]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FF6200]">
                 {eyebrow}
               </p>
             )}
-            <h1 id={titleId} className="font-display text-xl font-bold text-[#080808] sm:text-2xl">
+            <h1 id={titleId} className="font-mono text-xl font-normal text-white sm:text-2xl">
               {title}
             </h1>
           </div>
@@ -94,7 +94,7 @@ export function ModalDialog({
             <button
               type="submit"
               aria-label="Close dialog"
-              className="inline-flex cursor-pointer items-center justify-center rounded border border-[#E1E1E1] bg-white p-1.5 text-[#4B5563] transition-colors hover:border-[#080808] hover:text-[#080808]"
+              className="inline-flex cursor-pointer items-center justify-center border border-[#3B3B3B] bg-[#080808] p-1.5 text-[#A3A3A3] transition-colors hover:border-white hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

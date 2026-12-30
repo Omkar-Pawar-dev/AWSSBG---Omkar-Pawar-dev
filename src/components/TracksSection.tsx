@@ -26,65 +26,65 @@ export function TracksSection() {
     <section
       id="tracks"
       aria-labelledby="tracks-heading"
-      className="border-t border-[#E1E1E1] bg-[#F9F9F9] py-20 sm:py-24"
+      className="border-t border-[#3B3B3B] bg-[#080808] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0073BB]">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B052FF]">
               02 / What We Do
             </p>
             <h2
               id="tracks-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[#080808] sm:text-4xl"
+              className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
             >
               Seven hands-on tracks.{' '}
-              <span className="text-[#6B7280]">One builder mindset.</span>
+              <span className="text-[#A3A3A3]">One builder mindset.</span>
             </h2>
-            <p className="text-base leading-relaxed text-[#4B5563]">
+            <p className="text-base leading-relaxed text-[#A3A3A3]">
               Whether you are opening the AWS Console for the first time or automating CI/CD
               pipelines, there is a focused track designed to get you shipping quickly.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-2 lg:grid-cols-4">
             {TRACKS.map((track, idx) => {
               const Icon = TRACK_ICONS[track.icon];
               const isWide = idx === 0;
               return (
                 <article
                   key={track.id}
-                  className={`builder-card builder-card-hover rounded-lg p-5 flex flex-col justify-between gap-5 ${
+                  className={`bg-[#080808] p-5 transition-colors hover:bg-[#121212] flex flex-col justify-between gap-5 ${
                     isWide ? 'sm:col-span-2' : ''
                   }`}
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <div
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded border ${track.accent}`}
+                        className={`inline-flex h-10 w-10 items-center justify-center border ${track.accent}`}
                       >
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#6B7280]">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
                         Track {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-[#080808]">
+                      <h3 className="font-mono text-lg font-normal text-white">
                         {track.title}
                       </h3>
-                      <p className="mt-0.5 font-mono text-xs text-[#6B7280]">{track.subtitle}</p>
+                      <p className="mt-0.5 font-mono text-xs text-[#A3A3A3]">{track.subtitle}</p>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#4B5563]">{track.description}</p>
+                    <p className="text-sm leading-relaxed text-[#A3A3A3]">{track.description}</p>
                   </div>
 
                   <ul className="flex flex-wrap gap-1.5 pt-1" aria-label={`${track.title} highlights`}>
                     {track.highlights.map((item) => (
                       <li
                         key={item}
-                        className="rounded border border-[#E1E1E1] bg-[#F9F9F9] px-2 py-0.5 text-[11px] font-medium text-[#374151]"
+                        className="bg-[#242424] px-2 py-0.5 font-mono text-[11px] text-[#F9F9F9]"
                       >
                         {item}
                       </li>

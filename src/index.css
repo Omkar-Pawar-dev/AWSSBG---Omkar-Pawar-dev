@@ -2,28 +2,28 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* AWS Builder Center-inspired Light Theme Tokens */
-  --color-bc-bg: #FFFFFF;
-  --color-bc-surface: #F9F9F9;
-  --color-bc-surface-alt: #F3F4F6;
-  --color-bc-ink: #080808;
-  --color-bc-ink-muted: #4B5563;
-  --color-bc-border: #E1E1E1;
-  --color-bc-border-strong: #C5CBD3;
-  --color-bc-blue: #0073BB;
-  --color-bc-blue-dark: #005A94;
-  --color-bc-cyan: #44B9D6;
+  /* Exact live AWS Builder Center (builder.aws.com) dark tokens */
+  --color-bc-bg: #080808;
+  --color-bc-surface: #121212;
+  --color-bc-surface-alt: #242424;
+  --color-bc-border: #3B3B3B;
+  --color-bc-border-strong: #5C5C5C;
+  --color-bc-text: #F9F9F9;
+  --color-bc-heading: #F5F5F5;
+  --color-bc-muted: #A3A3A3;
+  --color-bc-orange: #FF6200;
   --color-bc-purple: #B052FF;
-  --color-bc-emerald: #0D7A5F;
+  --color-bc-cyan: #44B9D6;
+  --color-bc-green: #34D399;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,32 +35,34 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--color-bc-bg);
-    color: var(--color-bc-ink);
+    color: var(--color-bc-text);
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.025em;
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  h2, h3, h4 {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-bc-blue);
+    outline: 2px solid var(--color-bc-orange);
     outline-offset: 2px;
   }
 }
 
-/* Crisp subtle architectural dot/line grid on light surface */
+/* Subtle flat hairline grid */
 .bg-builder-grid {
   background-image:
-    linear-gradient(to right, rgba(8, 8, 8, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 8, 8, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.bg-hero-glow {
-  background:
-    linear-gradient(180deg, #FFFFFF 0%, #F9F9F9 100%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Ambient motion (compositor-only, pausable via .motion-paused) */
@@ -69,22 +71,13 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-@keyframes orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+    transform: translate3d(0, -5px, 0);
   }
 }
 
 @keyframes pulse-soft {
   0%, 100% {
-    opacity: 0.65;
+    opacity: 0.6;
   }
   50% {
     opacity: 1;
@@ -93,22 +86,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-float-slow {
-    animation: float-slow 6.5s ease-in-out infinite;
+    animation: float-slow 6s ease-in-out infinite;
   }
   .animate-float-slower {
-    animation: float-slow 8.5s ease-in-out infinite reverse;
-  }
-  .animate-orbit-slow {
-    animation: orbit-spin 56s linear infinite;
+    animation: float-slow 8s ease-in-out infinite reverse;
   }
   .animate-pulse-soft {
-    animation: pulse-soft 3.5s ease-in-out infinite;
+    animation: pulse-soft 3s ease-in-out infinite;
   }
 }
 
 .motion-paused .animate-float-slow,
 .motion-paused .animate-float-slower,
-.motion-paused .animate-orbit-slow,
 .motion-paused .animate-pulse-soft {
   animation-play-state: paused !important;
 }
@@ -117,7 +106,7 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -142,8 +131,8 @@
   @supports not ((animation-timeline: view()) and (animation-range: entry)) {
     .reveal-block.reveal-pending {
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
     }
     .reveal-block.reveal-pending.is-visible {
       opacity: 1;
@@ -152,38 +141,38 @@
   }
 }
 
-/* Flat, sharp AWS Builder Center card surface */
+/* Flat, strict 0px corner AWS Builder Center card */
 .builder-card {
-  background: #FFFFFF;
-  border: 1px solid #E1E1E1;
+  background: #080808;
+  border: 1px solid #3B3B3B;
+  border-radius: 0;
 }
 
 .builder-card-hover {
-  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .builder-card-hover:hover {
-  border-color: #0073BB;
-  transform: translate3d(0, -2px, 0);
-  box-shadow: 0 10px 24px -18px rgba(8, 8, 8, 0.22);
+  border-color: #FFFFFF;
+  background: #121212;
 }
 
-/* Native <dialog> modal transitions & sharp corners */
+/* Native <dialog> modal — strict 0px corners, flat hairline border */
 dialog.sbg-dialog {
-  color: #080808;
-  background: #FFFFFF;
-  border: 1px solid #D1D5DB;
-  border-radius: 0.5rem;
+  color: #F9F9F9;
+  background: #080808;
+  border: 1px solid #3B3B3B;
+  border-radius: 0;
   padding: 0;
   max-width: min(92vw, 40rem);
   width: 100%;
   margin: auto;
-  box-shadow: 0 24px 60px -16px rgba(8, 8, 8, 0.28);
+  box-shadow: none;
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.99);
+  transform: translate3d(0, 10px, 0);
   transition:
-    opacity 180ms ease-out,
-    transform 180ms ease-out,
+    opacity 160ms ease-out,
+    transform 160ms ease-out,
     display,
     overlay;
   transition-behavior: allow-discrete;
@@ -191,13 +180,13 @@ dialog.sbg-dialog {
 
 dialog.sbg-dialog[open] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 @starting-style {
   dialog.sbg-dialog[open] {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.99);
+    transform: translate3d(0, 10px, 0);
   }
 }
 
@@ -206,12 +195,11 @@ dialog.sbg-dialog:modal {
 }
 
 dialog.sbg-dialog::backdrop {
-  background: rgba(8, 8, 8, 0.45);
-  backdrop-filter: blur(2px);
+  background: rgba(8, 8, 8, 0.82);
   overflow: hidden;
   overscroll-behavior: contain;
   opacity: 0;
-  transition: opacity 180ms ease-out, display, overlay;
+  transition: opacity 160ms ease-out, display, overlay;
   transition-behavior: allow-discrete;
 }
 
@@ -249,5 +237,5 @@ dialog.sbg-dialog[open]::backdrop {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 2px solid var(--color-bc-blue);
+  border-block-end: 2px solid var(--color-bc-orange);
 }
