@@ -20,8 +20,8 @@
 | 5 | Community Stats & Intro to AWS SBG sections | `feat/stats-intro` | `2f401b1` | Done | `typecheck` | Local only |
 | 6 | What We Do (7 Tracks) interactive section | `feat/tracks-section` | `d447a48` | Done | `typecheck` | Local only |
 | 7 | Featured Events (Upcoming / Past filter tabs) | `feat/featured-events` | `db1e93a` | Done | `typecheck` | Local only |
-| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | _committing_ | Done | `typecheck` | Local only |
-| 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | — | Pending | — | Local only |
+| 8 | Learning Hub Preview & Student Project Showcase | `feat/learning-projects` | `105e22b` | Done | `typecheck` | Local only |
+| 9 | Community & Chapter Preview, CTA & Footer | `feat/chapter-cta-footer` | _committing_ | Done | `typecheck` | Local only |
 | 10 | Interactive detail/join/register dialogs (native `<dialog>`) | `feat/interactive-dialogs` | — | Pending | — | Local only |
 | 11 | Full test suite, build check & log sync | `feat/final-verification` | — | Pending | — | Local only |
 
@@ -57,6 +57,9 @@
 ### Step 8 — Learning Hub Preview & Student Project Showcase
 - Built `LearningHubSection` (`src/components/LearningHubSection.tsx`) covering AWS fundamentals, cloud roadmaps, technical tutorials, AWS service explanations, and certification resources + `Explore Learning Hub` CTA.
 - Built `ProjectsSection` (`src/components/ProjectsSection.tsx`) with category filter tabs (`All`, `Cloud`, `AI/ML`, `Web`, `DevOps`), tech tags, `View Project` dialog CTA, and `Explore All Projects` reset CTA.
+
+### Step 9 — Community & Chapter Preview, CTA & Footer
+- Built `ChapterSection` (`src/components/ChapterSection.tsx`), `CommunityCta` (`src/components/CommunityCta.tsx`) with all 4 actions (WhatsApp, Instagram, Membership, Volunteer), and `Footer` (`src/components/Footer.tsx`) with quick nav, socials, RMDSTIC & official AWS community links, contact email placeholder, and copyright.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
