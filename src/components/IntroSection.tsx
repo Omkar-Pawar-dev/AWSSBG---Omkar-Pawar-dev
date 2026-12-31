@@ -12,7 +12,7 @@ export function IntroSection({ onOpenJoin }: IntroSectionProps) {
   return (
     <section id="about" aria-labelledby="about-heading" className="bg-[#080808] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="wipe">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7 space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF6200]">
@@ -38,22 +38,21 @@ export function IntroSection({ onOpenJoin }: IntroSectionProps) {
               <button
                 type="button"
                 onClick={() => onOpenJoin('membership')}
-                className="inline-flex cursor-pointer items-center gap-2 border border-[#3B3B3B] bg-[#080808] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white hover:bg-[#121212]"
+                className="sbg-btn-secondary inline-flex cursor-pointer items-center gap-2 border border-[#3B3B3B] bg-[#080808] px-4 py-2 text-sm font-medium text-white hover:border-white hover:bg-[#121212]"
               >
                 About Our Chapter &amp; Membership
                 <ArrowRight className="h-4 w-4 text-[#FF6200]" aria-hidden="true" />
               </button>
             </div>
           </div>
+        </Reveal>
 
-          <div className="mt-10 grid gap-px bg-[#3B3B3B] border border-[#3B3B3B] md:grid-cols-3">
-            {INTRO_PILLARS.map((pillar, index) => {
-              const Icon = PILLAR_ICONS[index] ?? Compass;
-              return (
-                <article
-                  key={pillar.title}
-                  className="bg-[#080808] p-6 transition-colors hover:bg-[#121212] flex flex-col gap-3.5"
-                >
+        <div className="mt-10 grid gap-px bg-[#3B3B3B] border border-[#3B3B3B] md:grid-cols-3">
+          {INTRO_PILLARS.map((pillar, index) => {
+            const Icon = PILLAR_ICONS[index] ?? Compass;
+            return (
+              <Reveal key={pillar.title} variant="tilt-snap" delay={index * 70} className="bg-[#080808]">
+                <article className="sbg-tile h-full bg-[#080808] p-6 hover:bg-[#121212] flex flex-col gap-3.5">
                   <div className="inline-flex h-10 w-10 items-center justify-center border border-[#3B3B3B] bg-[#242424] text-[#FF6200]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -62,10 +61,10 @@ export function IntroSection({ onOpenJoin }: IntroSectionProps) {
                   </h3>
                   <p className="text-sm leading-relaxed text-[#A3A3A3]">{pillar.body}</p>
                 </article>
-              );
-            })}
-          </div>
-        </Reveal>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -14,6 +14,7 @@ import { ChapterSection } from './components/ChapterSection';
 import { CommunityCta } from './components/CommunityCta';
 import { Footer } from './components/Footer';
 import { ModalDialog } from './components/ModalDialog';
+import { useLenis } from './hooks/useLenis';
 import {
   LEARNING_HUB,
   type EventItem,
@@ -31,6 +32,7 @@ type ActiveModal =
   | { type: 'chapter' };
 
 export default function App() {
+  useLenis();
   const [modal, setModal] = useState<ActiveModal>({ type: 'none' });
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');

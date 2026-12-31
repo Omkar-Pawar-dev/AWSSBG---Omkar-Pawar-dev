@@ -29,7 +29,7 @@ export function Hero({ onOpenJoin }: HeroProps) {
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Identity, Headline & CTAs */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="sbg-hero-parallax-copy lg:col-span-7 space-y-6">
             <div className="inline-flex flex-wrap items-center gap-0 border border-[#3B3B3B]">
               <span className="bg-[#FF6200] px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-wider text-[#080808]">
                 Founding Chapter
@@ -100,7 +100,7 @@ export function Hero({ onOpenJoin }: HeroProps) {
           </div>
 
           {/* Right: Sharp 0px Builder Terminal Console */}
-          <div className="relative lg:col-span-5 flex items-center justify-center">
+          <div className="sbg-hero-parallax-console relative lg:col-span-5 flex items-center justify-center">
             <div className="w-full max-w-[440px] space-y-3">
               <div className="sbg-console-shell border border-[#3B3B3B] bg-[#080808]">
                 <div className="flex items-center justify-between border-b border-[#3B3B3B] bg-[#121212] px-4 py-2.5">
