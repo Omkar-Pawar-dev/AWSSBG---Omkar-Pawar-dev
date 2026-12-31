@@ -35,7 +35,8 @@
 | 20 | Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy | `feat/scroll-animations` | `e23db55` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`f5dabca`) |
 | 21 | Multi-directional converging reveals & mouse-tracking backdrop | `feat/multidir-motion-backdrop` | `79b7295` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`1cfd501`) |
 | 22 | Tune scroll-reveal ranges to center-stage focal zone | `fix/center-stage-reveals` | `fd395b1` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`5f52049`) |
-| 23 | Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight) | `fix/mobile-motion-polish` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 23 | Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight) | `fix/mobile-motion-polish` | `9ef5a35` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`cb5ed4e`) |
+| 24 | Static readable main content + scroll-jiggle pixel buddies | `feat/scroll-buddies-static-content` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -141,6 +142,10 @@
 - On mobile (`< 768px`), replaced wide horizontal/tilted `from-left`/`from-right` slides and hero parallax with crisp vertical settles (`translate3d(0, 14px, 0)`), fast `entry 4% entry 28%` CSS range, and softer `IntersectionObserver` margins (`-6%`, threshold `0.06`) while keeping full center-stage multi-directional motion on desktop (`>= 768px`).
 - Added `overflow-x-clip` on `<main>` (`src/App.tsx`) to prevent horizontal wobble/overflow during scroll on small screens.
 - Hid the frozen mouse-tracking spotlight grid and glow on touch/mobile (`@media (hover: none), (max-width: 767px)`) and softened ambient shard opacity.
+
+### Step 24 — Static readable main content + scroll-jiggle pixel buddies
+- Updated `src/components/Reveal.tsx` so main content (headings, stats, tracks, events, learning hub, projects, chapter, CTA) renders immediately at full opacity with zero scroll delay or shifting — fast and effortless to read on every device.
+- Added `src/components/ScrollBuddies.tsx`: two original sharp `0px` pixel-art builder mascots (**Pixel Cloud Bot** on right margin with `SHIP IT!` badge, **Pixel Terminal Buddy** on left margin with `BUILD_OK` badge) that peek in as you scroll down, **jiggle left/right** reacting to scroll direction (up vs. down), hop playfully when clicked, stay hidden on small mobile screens, and respect `prefers-reduced-motion: reduce`.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

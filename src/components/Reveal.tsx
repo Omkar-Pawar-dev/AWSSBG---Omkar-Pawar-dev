@@ -1,5 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { useReveal, type RevealVariant } from '../hooks/useReveal';
+import type { ReactNode } from 'react';
+import type { RevealVariant } from '../hooks/useReveal';
 
 interface RevealProps {
   children: ReactNode;
@@ -8,14 +8,11 @@ interface RevealProps {
   delay?: number;
 }
 
-export function Reveal({ children, className = '', variant = 'up', delay = 0 }: RevealProps) {
-  const { ref, className: revealClass } = useReveal<HTMLDivElement>(variant);
-  const style: CSSProperties | undefined =
-    delay > 0 ? { transitionDelay: `${delay}ms`, animationDelay: `${delay}ms` } : undefined;
-
-  return (
-    <div ref={ref} style={style} className={`${revealClass} ${className}`.trim()}>
-      {children}
-    </div>
-  );
+/**
+ * Main content renders immediately at full opacity with zero scroll delay
+ * so text and cards stay fast and effortless to read on every device.
+ * Tactile scroll motion lives exclusively on decorative props (ScrollBuddies).
+ */
+export function Reveal({ children, className = '' }: RevealProps) {
+  return <div className={className.trim() || undefined}>{children}</div>;
 }
