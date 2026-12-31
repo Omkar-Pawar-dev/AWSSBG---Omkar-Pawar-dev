@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CalendarDays, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { CurtainIntro } from './components/CurtainIntro';
 import { BuilderTicker } from './components/BuilderTicker';
 import { CommunityStats } from './components/CommunityStats';
 import { IntroSection } from './components/IntroSection';
@@ -65,6 +66,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#080808] text-[#F9F9F9]">
+      <CurtainIntro />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#080808]"
