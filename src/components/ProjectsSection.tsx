@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, FolderGit2 } from 'lucide-react';
+import { ArrowRight, FolderGit2, GitBranch, Terminal } from 'lucide-react';
 import { STUDENT_PROJECTS, type ProjectItem } from '../data/siteData';
 import { FanDeck } from './FanDeck';
 
@@ -34,19 +34,21 @@ export function ProjectsSection({ onViewProject }: ProjectsSectionProps) {
       label: project.name,
       render: (isActive: boolean) => (
         <article className="flex flex-col">
-          {/* Colored Header Banner */}
-          <div
-            className={`h-24 bg-gradient-to-br ${project.gradient} border-b border-[#3B3B3B] px-5 py-4 flex items-center justify-between`}
-          >
-            <div className="inline-flex h-10 w-10 items-center justify-center border border-[#3B3B3B] bg-[#080808] text-white">
-              <FolderGit2 className="h-5 w-5" style={{ color: accent }} aria-hidden="true" />
+          {/* Landscape Repo / Browser Window Titlebar */}
+          <div className="flex items-center justify-between gap-2 border-b border-[#3B3B3B] bg-[#161616] px-4 py-2.5">
+            <div className="flex min-w-0 items-center gap-2">
+              <Terminal className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} aria-hidden="true" />
+              <span className="truncate font-mono text-[11px] text-[#E5E5E5]">
+                ~/projects/{project.id}
+              </span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="border border-[#3B3B3B] bg-[#080808] px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
-                {String(idx + 1).padStart(2, '0')} / {String(visibleProjects.length).padStart(2, '0')}
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="hidden items-center gap-1 font-mono text-[10px] text-[#A3A3A3] sm:inline-flex">
+                <GitBranch className="h-3 w-3" aria-hidden="true" />
+                main
               </span>
               <span
-                className="px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#080808]"
+                className="px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#080808]"
                 style={{ backgroundColor: accent }}
               >
                 {project.category}
@@ -54,8 +56,20 @@ export function ProjectsSection({ onViewProject }: ProjectsSectionProps) {
             </div>
           </div>
 
-          {/* Card Body */}
-          <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+          {/* Preview Banner Strip */}
+          <div
+            className={`relative flex h-24 items-end justify-between bg-gradient-to-br ${project.gradient} border-b border-[#2A2A2A] px-5 py-3.5`}
+          >
+            <div className="inline-flex h-10 w-10 items-center justify-center border border-[#3B3B3B] bg-[#080808]">
+              <FolderGit2 className="h-5 w-5" style={{ color: accent }} aria-hidden="true" />
+            </div>
+            <span className="border border-[#3B3B3B] bg-[#080808]/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#A3A3A3]">
+              Build {String(idx + 1).padStart(2, '0')} / {String(visibleProjects.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          {/* Window Body */}
+          <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
             <div className="space-y-2">
               <h3 className="font-mono text-xl font-normal text-white">{project.name}</h3>
               <p className="text-sm leading-relaxed text-[#A3A3A3]">{project.description}</p>
@@ -78,7 +92,7 @@ export function ProjectsSection({ onViewProject }: ProjectsSectionProps) {
                 type="button"
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => onViewProject(project)}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-[#3B3B3B] bg-[#080808] px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:border-white"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-white bg-white px-3.5 py-1.5 text-sm font-medium text-[#080808] transition-colors hover:border-[#FF6200] hover:bg-[#FF6200]"
               >
                 View Project
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,7 +124,7 @@ export function ProjectsSection({ onViewProject }: ProjectsSectionProps) {
               <span className="text-[#525252]">certificates on paper.</span>
             </h2>
             <p className="text-base leading-relaxed text-[#404040]">
-              Dark builder cards popping off the blueprint grid. Filter by track and swipe
+              Repo-window builds popping off the blueprint grid. Filter by track and swipe
               through what our squads are shipping.
             </p>
           </div>
@@ -151,6 +165,7 @@ export function ProjectsSection({ onViewProject }: ProjectsSectionProps) {
             ariaLabel="Student project showcase deck"
             accent="#FF6200"
             minHeightClass="min-h-[340px]"
+            cardWidthClass="max-w-[40rem]"
             resetKey={category}
             tone="light"
           />
