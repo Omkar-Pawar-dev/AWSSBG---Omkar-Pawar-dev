@@ -38,7 +38,8 @@
 | 23 | Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight) | `fix/mobile-motion-polish` | `9ef5a35` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`cb5ed4e`) |
 | 24 | Static readable main content + scroll-jiggle pixel buddies | `feat/scroll-buddies-static-content` | `8902a26` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`a3b8cfb`) |
 | 25 | Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events) | `feat/card-deck-sections` | `bdc0ff3` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`7d90bfb`) |
-| 26 | Swipeable fanned card stacks for Learning Hub & Projects | `feat/fan-card-decks` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 26 | Swipeable fanned card stacks for Learning Hub & Projects | `feat/fan-card-decks` | `8e9873c` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`75f316c`) |
+| 27 | Differentiate visual rhythm across Sections 3–7 | `feat/varied-section-rhythms` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -158,6 +159,14 @@
 - Created reusable `src/components/FanDeck.tsx` stacking cards with circular side-peek offsets (`±14% ± 28px`, subtle rotation `±4.5deg`/`±9deg`, stepped scale & z-index) so left/right cards visibly fan out behind the active front card.
 - Supports touch/pointer left-right swipes with live drag feedback (`touch-action: pan-y`), clicking peeking side cards, keyboard `ArrowLeft`/`ArrowRight`, Prev/Next buttons, and index jump bars.
 - Converted `LearningHubSection` (`04 / Learning Hub Preview`, `Fan Stack 01`) and `ProjectsSection` (`05 / Student Project Showcase`, `Fan Stack 02`, keeping category `tablist` filtering intact) into `FanDeck` stacks inside `.sbg-deck-frame` containers.
+
+### Step 27 — Differentiate visual rhythm across Sections 3–7
+- Eliminated repetitive outer `.sbg-deck-frame` boxes so no two consecutive sections share the same silhouette or surface:
+  - **About (`IntroSection`):** Open 2-column editorial spread (sticky manifesto left + 3 staggered horizontal index slips with bold numbered left spines).
+  - **Tracks (`TracksSection`):** Dot-matrix asymmetric bento featuring a **solid `#FF6200` poster card** for Track 01 + crisp left-stripe (`border-l-4`) cards for Tracks 02–07.
+  - **Events (`EventsSection`):** Full-width `#0D0D0D` band with **horizontal boarding-pass ticket rows** (left date/status stub | vertical dashed perforation | details | right CTA column).
+  - **Learning Hub (`LearningHubSection`):** Open centered header + dark swipeable `FanDeck` directly over the live backdrop.
+  - **Projects (`ProjectsSection`):** **Inverted `#F2F1EC` paper-zine blueprint grid** with dark `#080808` pop-out cards inside a high-contrast `FanDeck` (`tone="light"`).
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
