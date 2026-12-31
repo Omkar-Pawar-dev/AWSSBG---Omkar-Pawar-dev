@@ -29,7 +29,7 @@ export function TracksSection() {
       className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="wipe">
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B052FF]">
               02 / What We Do
@@ -46,18 +46,20 @@ export function TracksSection() {
               pipelines, there is a focused track designed to get you shipping quickly.
             </p>
           </div>
+        </Reveal>
 
-          <div className="mt-10 grid gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-2 lg:grid-cols-4">
-            {TRACKS.map((track, idx) => {
-              const Icon = TRACK_ICONS[track.icon];
-              const isWide = idx === 0;
-              return (
-                <article
-                  key={track.id}
-                  className={`sbg-tile bg-[#080808] p-5 hover:bg-[#121212] flex flex-col justify-between gap-5 ${
-                    isWide ? 'sm:col-span-2' : ''
-                  }`}
-                >
+        <div className="mt-10 grid gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-2 lg:grid-cols-4">
+          {TRACKS.map((track, idx) => {
+            const Icon = TRACK_ICONS[track.icon];
+            const isWide = idx === 0;
+            return (
+              <Reveal
+                key={track.id}
+                variant="tilt-snap"
+                delay={idx * 55}
+                className={`bg-[#080808] ${isWide ? 'sm:col-span-2' : ''}`}
+              >
+                <article className="sbg-tile h-full bg-[#080808] p-5 hover:bg-[#121212] flex flex-col justify-between gap-5">
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <div
@@ -91,10 +93,10 @@ export function TracksSection() {
                     ))}
                   </ul>
                 </article>
-              );
-            })}
-          </div>
-        </Reveal>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

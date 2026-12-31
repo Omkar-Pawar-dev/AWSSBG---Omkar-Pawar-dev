@@ -28,6 +28,7 @@ export function BrandMark() {
 export function Navbar({ onOpenJoin }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeHref, setActiveHref] = useState<string>('');
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,6 +38,29 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    const sections = NAV_LINKS.map((link) => document.querySelector(link.href)).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+    );
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -67,15 +91,27 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
         </a>
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="whitespace-nowrap px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#A3A3A3] transition-colors hover:bg-[#242424] hover:text-white"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeHref === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'true' : undefined}
+                className={`relative whitespace-nowrap px-3 py-2 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-[#242424] hover:text-white ${
+                  isActive ? 'text-white' : 'text-[#A3A3A3]'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-0 h-[2px] bg-[#FF6200]"
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
@@ -107,16 +143,21 @@ export function Navbar({ onOpenJoin }: NavbarProps) {
           className="md:hidden border-b border-t border-[#3B3B3B] bg-[#080808] px-4 pb-5 pt-3"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F9F9F9] hover:bg-[#242424] hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-3 py-2.5 font-mono text-xs uppercase tracking-wider hover:bg-[#242424] hover:text-white ${
+                    isActive ? 'text-[#FF6200]' : 'text-[#F9F9F9]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => {
