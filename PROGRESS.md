@@ -32,7 +32,8 @@
 | 17 | Floating dual-theme switcher (`Tactile Zine` ↔ `Builder Grid`) | `feat/theme-switcher` | `1052e7d` | Done | `typecheck`, `1 file / 7 tests`, `build` | Superseded by Step 18 |
 | 18 | Remove theme switcher & lock `Tactile Zine` theme | `feat/lock-zine-theme` | `86b8dd4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`2e9d9c2`) |
 | 19 | Curtain-fall intro animation (`CurtainIntro`) | `feat/curtain-intro` | `c051e65` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`536e44b`) |
-| 20 | Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy | `feat/scroll-animations` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 20 | Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy | `feat/scroll-animations` | `e23db55` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`f5dabca`) |
+| 21 | Multi-directional converging reveals & mouse-tracking backdrop | `feat/multidir-motion-backdrop` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -124,6 +125,11 @@
 - Added CSS `scroll()`-linked parallax depth on the Hero copy and terminal console (`Hero.tsx`).
 - Applied staggered `tilt-snap` tile cascades and `wipe` section headings across `CommunityStats`, `IntroSection`, `TracksSection`, `EventsSection`, `LearningHubSection`, `ProjectsSection`, `ChapterSection`, and `CommunityCta`.
 - Added active-section scroll-spy (`IntersectionObserver` + sharp `#FF6200` underline) in `Navbar.tsx`.
+
+### Step 21 — Multi-directional converging reveals & mouse-tracking backdrop
+- Added `src/components/InteractiveBackdrop.tsx`: fixed pointer-events-none layer behind content featuring a mouse-tracking `#FF6200` spotlight grid, subtle chromatic radial glow, and 10 continuously drifting sharp `0px` geometric shards with opposite mouse-parallax depth (lerped `requestAnimationFrame`, respects `prefers-reduced-motion: reduce`, skips touch/jsdom).
+- Expanded `RevealVariant` with `from-left`, `from-right`, `from-top`, and `pop-in` in `src/hooks/useReveal.ts` and `src/index.css` (both `view()` timeline and `IntersectionObserver` fallback).
+- Choreographed alternating multi-directional arrivals across `CommunityStats`, `IntroSection`, `TracksSection`, `EventsSection`, `LearningHubSection`, `ProjectsSection`, `ChapterSection`, and `CommunityCta`, and opened semi-transparent section layers so the live backdrop shines through cleanly.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

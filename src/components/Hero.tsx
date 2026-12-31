@@ -22,7 +22,7 @@ export function Hero({ onOpenJoin }: HeroProps) {
   return (
     <section
       id="top"
-      className={`relative overflow-hidden bg-builder-grid border-b border-[#3B3B3B] bg-[#080808] ${
+      className={`relative overflow-hidden bg-builder-grid border-b border-[#3B3B3B] bg-[#080808]/65 ${
         motionPaused ? 'motion-paused' : ''
       }`}
     >

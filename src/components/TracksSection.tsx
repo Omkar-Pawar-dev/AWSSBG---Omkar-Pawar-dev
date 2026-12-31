@@ -29,7 +29,7 @@ export function TracksSection() {
       className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="wipe">
+        <Reveal variant="from-left">
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B052FF]">
               02 / What We Do
@@ -52,14 +52,15 @@ export function TracksSection() {
           {TRACKS.map((track, idx) => {
             const Icon = TRACK_ICONS[track.icon];
             const isWide = idx === 0;
+            const dirs = ['from-left', 'from-top', 'from-right', 'from-left', 'pop-in', 'tilt-snap', 'from-right'] as const;
             return (
               <Reveal
                 key={track.id}
-                variant="tilt-snap"
+                variant={dirs[idx % dirs.length]}
                 delay={idx * 55}
-                className={`bg-[#080808] ${isWide ? 'sm:col-span-2' : ''}`}
+                className={`bg-[#080808]/92 ${isWide ? 'sm:col-span-2' : ''}`}
               >
-                <article className="sbg-tile h-full bg-[#080808] p-5 hover:bg-[#121212] flex flex-col justify-between gap-5">
+                <article className="sbg-tile h-full bg-[#080808]/92 p-5 hover:bg-[#121212] flex flex-col justify-between gap-5">
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <div
