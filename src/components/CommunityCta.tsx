@@ -49,10 +49,10 @@ export function CommunityCta({ onOpenJoin }: CommunityCtaProps) {
     <section
       id="join"
       aria-labelledby="join-heading"
-      className="border-t border-[#3B3B3B] bg-[#080808] py-20 sm:py-24"
+      className="border-t border-[#3B3B3B] bg-transparent py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="tilt-snap">
+        <Reveal variant="pop-in">
           <div className="sbg-cta-banner border border-[#3B3B3B] bg-[#080808]">
             <div className="sbg-cta-header p-7 sm:p-10 border-b border-[#3B3B3B]">
               <div className="max-w-2xl space-y-2.5">

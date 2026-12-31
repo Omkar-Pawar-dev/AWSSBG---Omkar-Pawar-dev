@@ -3,6 +3,7 @@ import { CalendarDays, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CurtainIntro } from './components/CurtainIntro';
+import { InteractiveBackdrop } from './components/InteractiveBackdrop';
 import { BuilderTicker } from './components/BuilderTicker';
 import { CommunityStats } from './components/CommunityStats';
 import { IntroSection } from './components/IntroSection';
@@ -67,7 +68,8 @@ export default function App() {
       : 'Join AWS SBG @ RMDSTIC';
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F9F9F9]">
+    <div className="relative min-h-screen bg-[#080808] text-[#F9F9F9]">
+      <InteractiveBackdrop />
       <CurtainIntro />
       <a
         href="#main-content"
@@ -76,25 +78,27 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Navbar onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
+      <div className="relative z-10">
+        <Navbar onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
 
-      <main id="main-content">
-        <Hero onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
-        <BuilderTicker />
-        <CommunityStats />
-        <IntroSection onOpenJoin={(intent) => openJoin(intent ?? 'membership')} />
-        <TracksSection />
-        <EventsSection
-          onViewEvent={(event) => setModal({ type: 'event', event })}
-          onRegisterEvent={(event) => openJoin('join', event.title)}
-        />
-        <LearningHubSection onExploreHub={() => setModal({ type: 'learning' })} />
-        <ProjectsSection onViewProject={(project) => setModal({ type: 'project', project })} />
-        <ChapterSection onMeetChapter={() => setModal({ type: 'chapter' })} />
-        <CommunityCta onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
-      </main>
+        <main id="main-content">
+          <Hero onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
+          <BuilderTicker />
+          <CommunityStats />
+          <IntroSection onOpenJoin={(intent) => openJoin(intent ?? 'membership')} />
+          <TracksSection />
+          <EventsSection
+            onViewEvent={(event) => setModal({ type: 'event', event })}
+            onRegisterEvent={(event) => openJoin('join', event.title)}
+          />
+          <LearningHubSection onExploreHub={() => setModal({ type: 'learning' })} />
+          <ProjectsSection onViewProject={(project) => setModal({ type: 'project', project })} />
+          <ChapterSection onMeetChapter={() => setModal({ type: 'chapter' })} />
+          <CommunityCta onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
 
       {/* Join / Volunteer / Membership / Event Interest Dialog */}
       <ModalDialog
