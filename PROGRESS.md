@@ -36,7 +36,8 @@
 | 21 | Multi-directional converging reveals & mouse-tracking backdrop | `feat/multidir-motion-backdrop` | `79b7295` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`1cfd501`) |
 | 22 | Tune scroll-reveal ranges to center-stage focal zone | `fix/center-stage-reveals` | `fd395b1` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`5f52049`) |
 | 23 | Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight) | `fix/mobile-motion-polish` | `9ef5a35` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`cb5ed4e`) |
-| 24 | Static readable main content + scroll-jiggle pixel buddies | `feat/scroll-buddies-static-content` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 24 | Static readable main content + scroll-jiggle pixel buddies | `feat/scroll-buddies-static-content` | `8902a26` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`a3b8cfb`) |
+| 25 | Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events) | `feat/card-deck-sections` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -146,6 +147,11 @@
 ### Step 24 — Static readable main content + scroll-jiggle pixel buddies
 - Updated `src/components/Reveal.tsx` so main content (headings, stats, tracks, events, learning hub, projects, chapter, CTA) renders immediately at full opacity with zero scroll delay or shifting — fast and effortless to read on every device.
 - Added `src/components/ScrollBuddies.tsx`: two original sharp `0px` pixel-art builder mascots (**Pixel Cloud Bot** on right margin with `SHIP IT!` badge, **Pixel Terminal Buddy** on left margin with `BUILD_OK` badge) that peek in as you scroll down, **jiggle left/right** reacting to scroll direction (up vs. down), hop playfully when clicked, stay hidden on small mobile screens, and respect `prefers-reduced-motion: reduce`.
+
+### Step 25 — Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events)
+- Added `.sbg-deck-frame`, `.sbg-deck-card`, `.sbg-deck-card-active`, desktop-only subtle tilt utilities, and `.sbg-ticket-divider` in `src/index.css` (strict `0px` corners, hard-offset layered deck shadows, flat clean mobile stack).
+- Upgraded `IntroSection` (`Deck 01`, 3 fanned pillar cards), `TracksSection` (`Deck 02`, 7 collectible track cards with per-track accent shadows & click-to-spotlight), and `EventsSection` (`Deck 03`, ticket/pass cards with dashed stub dividers while keeping the `Upcoming`/`Past`/`All Events` ARIA `tablist`).
+- All cards remain immediately rendered and readable at full opacity with zero scroll-blocking animations.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
