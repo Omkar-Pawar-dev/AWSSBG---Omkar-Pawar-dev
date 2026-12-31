@@ -39,7 +39,8 @@
 | 24 | Static readable main content + scroll-jiggle pixel buddies | `feat/scroll-buddies-static-content` | `8902a26` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`a3b8cfb`) |
 | 25 | Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events) | `feat/card-deck-sections` | `bdc0ff3` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`7d90bfb`) |
 | 26 | Swipeable fanned card stacks for Learning Hub & Projects | `feat/fan-card-decks` | `8e9873c` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`75f316c`) |
-| 27 | Differentiate visual rhythm across Sections 3–7 | `feat/varied-section-rhythms` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 27 | Differentiate visual rhythm across Sections 3–7 | `feat/varied-section-rhythms` | `98461e0` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`e9ef5fe`) |
+| 28 | Scroll-triggered unfold animation on `FanDeck` side cards | `feat/fandeck-scroll-unfold` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -167,6 +168,11 @@
   - **Events (`EventsSection`):** Full-width `#0D0D0D` band with **horizontal boarding-pass ticket rows** (left date/status stub | vertical dashed perforation | details | right CTA column).
   - **Learning Hub (`LearningHubSection`):** Open centered header + dark swipeable `FanDeck` directly over the live backdrop.
   - **Projects (`ProjectsSection`):** **Inverted `#F2F1EC` paper-zine blueprint grid** with dark `#080808` pop-out cards inside a high-contrast `FanDeck` (`tone="light"`).
+
+### Step 28 — Scroll-triggered unfold animation on `FanDeck` side cards
+- Updated `src/components/FanDeck.tsx` so side cards start neatly tucked right behind the single visible front card (`opacity: 0`, `scale(0.96)`, centered) while the front card stays 100% readable immediately.
+- Once the deck enters view (`IntersectionObserver`, `threshold: 0.28`, `rootMargin: '0px 0px -10% 0px'`), a brief `220ms` beat triggers the staggered spring fan-out (`cubic-bezier(0.34, 1.48, 0.64, 1)`, `540ms`) popping the peeking cards out to the left and right.
+- Skips tucked delay cleanly under `prefers-reduced-motion: reduce` and in environments without `IntersectionObserver`.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
