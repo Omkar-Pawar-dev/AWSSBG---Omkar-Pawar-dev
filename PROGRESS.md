@@ -34,7 +34,8 @@
 | 19 | Curtain-fall intro animation (`CurtainIntro`) | `feat/curtain-intro` | `c051e65` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`536e44b`) |
 | 20 | Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy | `feat/scroll-animations` | `e23db55` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`f5dabca`) |
 | 21 | Multi-directional converging reveals & mouse-tracking backdrop | `feat/multidir-motion-backdrop` | `79b7295` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`1cfd501`) |
-| 22 | Tune scroll-reveal ranges to center-stage focal zone | `fix/center-stage-reveals` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 22 | Tune scroll-reveal ranges to center-stage focal zone | `fix/center-stage-reveals` | `fd395b1` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`5f52049`) |
+| 23 | Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight) | `fix/mobile-motion-polish` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -135,6 +136,11 @@
 ### Step 22 — Tune scroll-reveal ranges to center-stage focal zone
 - Updated CSS `view()` `animation-range` in `src/index.css` from `entry 2% entry 36%` to `entry 18–22% cover 38–46%` so animations visibly play and settle as elements rise into the middle of the viewport instead of finishing in the bottom 10%.
 - Updated `IntersectionObserver` fallback in `src/hooks/useReveal.ts` to `{ rootMargin: '0px 0px -22% 0px', threshold: 0.18 }` for consistent focal-zone triggering.
+
+### Step 23 — Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight)
+- On mobile (`< 768px`), replaced wide horizontal/tilted `from-left`/`from-right` slides and hero parallax with crisp vertical settles (`translate3d(0, 14px, 0)`), fast `entry 4% entry 28%` CSS range, and softer `IntersectionObserver` margins (`-6%`, threshold `0.06`) while keeping full center-stage multi-directional motion on desktop (`>= 768px`).
+- Added `overflow-x-clip` on `<main>` (`src/App.tsx`) to prevent horizontal wobble/overflow during scroll on small screens.
+- Hid the frozen mouse-tracking spotlight grid and glow on touch/mobile (`@media (hover: none), (max-width: 767px)`) and softened ambient shard opacity.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

@@ -81,7 +81,7 @@ export default function App() {
       <div className="relative z-10">
         <Navbar onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
 
-        <main id="main-content">
+        <main id="main-content" className="overflow-x-clip">
           <Hero onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
           <BuilderTicker />
           <CommunityStats />
