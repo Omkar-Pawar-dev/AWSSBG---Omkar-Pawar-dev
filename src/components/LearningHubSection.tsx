@@ -1,14 +1,78 @@
+import { type CSSProperties } from 'react';
 import { ArrowRight, Award, BookOpen, Compass, FileCode2, Layers } from 'lucide-react';
 import { LEARNING_HUB } from '../data/siteData';
-import { Reveal } from './Reveal';
+import { FanDeck } from './FanDeck';
 
 interface LearningHubSectionProps {
   onExploreHub: () => void;
 }
 
 const HUB_ICONS = [BookOpen, Compass, FileCode2, Layers, Award];
+const HUB_ACCENTS = ['#44B9D6', '#FF6200', '#34D399', '#B052FF', '#FFFFFF'] as const;
 
 export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
+  const deckItems = LEARNING_HUB.map((item, idx) => {
+    const Icon = HUB_ICONS[idx] ?? BookOpen;
+    const accent = HUB_ACCENTS[idx % HUB_ACCENTS.length] ?? '#44B9D6';
+
+    return {
+      id: item.id,
+      accent,
+      label: item.title,
+      render: (isActive: boolean) => (
+        <article className="flex h-full flex-col">
+          {/* Colored Header Bar */}
+          <div
+            className="flex items-center justify-between border-b border-[#3B3B3B] px-4 py-2"
+            style={{ backgroundColor: accent }}
+          >
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#080808]">
+              Guide 0{idx + 1} / 0{LEARNING_HUB.length}
+            </span>
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#080808]">
+              {item.level} {isActive ? '• FRONT' : ''}
+            </span>
+          </div>
+
+          {/* Card Body */}
+          <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+            <div className="space-y-3.5">
+              <div className="flex items-center gap-3">
+                <div
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center border bg-[#161616]"
+                  style={{ borderColor: accent, color: accent }}
+                >
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FF6200]">
+                  {item.category} • {item.duration}
+                </p>
+              </div>
+
+              <h3 className="font-mono text-xl font-normal text-white">{item.title}</h3>
+
+              <p className="text-sm leading-relaxed text-[#A3A3A3]">{item.description}</p>
+            </div>
+
+            <ul
+              className="flex flex-wrap gap-2 border-t border-[#242424] pt-3"
+              aria-label={`${item.title} topics`}
+            >
+              {item.topics.map((topic) => (
+                <li
+                  key={topic}
+                  className="border border-[#3B3B3B] bg-[#161616] px-2 py-0.5 font-mono text-[11px] text-[#F9F9F9]"
+                >
+                  #{topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ),
+    };
+  });
+
   return (
     <section
       id="learning"
@@ -16,12 +80,20 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
       className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="from-right">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div
+          className="sbg-deck-frame p-6 sm:p-8 lg:p-10"
+          style={{ '--deck-accent': '#44B9D6' } as CSSProperties}
+        >
+          <div className="flex flex-col gap-6 border-b border-[#3B3B3B] pb-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#44B9D6]">
-                04 / Learning Hub Preview
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-[#44B9D6] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#080808]">
+                  Fan Stack 01
+                </span>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#44B9D6]">
+                  04 / Learning Hub Preview
+                </p>
+              </div>
               <h2
                 id="learning-heading"
                 className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
@@ -45,51 +117,15 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
             </button>
           </div>
 
-          <div className="mt-10 grid gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-2 lg:grid-cols-3">
-            {LEARNING_HUB.map((item, idx) => {
-              const Icon = HUB_ICONS[idx] ?? BookOpen;
-              return (
-                <article
-                  key={item.id}
-                  className="sbg-tile bg-[#080808] p-5 hover:bg-[#121212] flex flex-col justify-between gap-5"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="inline-flex h-9 w-9 items-center justify-center border border-[#3B3B3B] bg-[#242424] text-[#44B9D6]">
-                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-                      </div>
-                      <span className="bg-[#242424] px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#F9F9F9]">
-                        {item.level}
-                      </span>
-                    </div>
-
-                    <div>
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#FF6200]">
-                        {item.category} • {item.duration}
-                      </p>
-                      <h3 className="mt-1 font-mono text-lg font-normal text-white">
-                        {item.title}
-                      </h3>
-                    </div>
-
-                    <p className="text-sm leading-relaxed text-[#A3A3A3]">{item.description}</p>
-                  </div>
-
-                  <ul className="flex flex-wrap gap-2" aria-label={`${item.title} topics`}>
-                    {item.topics.map((topic) => (
-                      <li
-                        key={topic}
-                        className="font-mono text-[11px] text-[#F9F9F9]"
-                      >
-                        #{topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
+          <div className="mt-6">
+            <FanDeck
+              items={deckItems}
+              ariaLabel="Learning Hub guides deck"
+              accent="#44B9D6"
+              minHeightClass="min-h-[340px]"
+            />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

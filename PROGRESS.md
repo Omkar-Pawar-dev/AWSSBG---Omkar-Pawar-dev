@@ -37,7 +37,8 @@
 | 22 | Tune scroll-reveal ranges to center-stage focal zone | `fix/center-stage-reveals` | `fd395b1` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`5f52049`) |
 | 23 | Mobile motion polish (vertical reveals, no clipping, hide cursor spotlight) | `fix/mobile-motion-polish` | `9ef5a35` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`cb5ed4e`) |
 | 24 | Static readable main content + scroll-jiggle pixel buddies | `feat/scroll-buddies-static-content` | `8902a26` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`a3b8cfb`) |
-| 25 | Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events) | `feat/card-deck-sections` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 25 | Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events) | `feat/card-deck-sections` | `bdc0ff3` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`7d90bfb`) |
+| 26 | Swipeable fanned card stacks for Learning Hub & Projects | `feat/fan-card-decks` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -152,6 +153,11 @@
 - Added `.sbg-deck-frame`, `.sbg-deck-card`, `.sbg-deck-card-active`, desktop-only subtle tilt utilities, and `.sbg-ticket-divider` in `src/index.css` (strict `0px` corners, hard-offset layered deck shadows, flat clean mobile stack).
 - Upgraded `IntroSection` (`Deck 01`, 3 fanned pillar cards), `TracksSection` (`Deck 02`, 7 collectible track cards with per-track accent shadows & click-to-spotlight), and `EventsSection` (`Deck 03`, ticket/pass cards with dashed stub dividers while keeping the `Upcoming`/`Past`/`All Events` ARIA `tablist`).
 - All cards remain immediately rendered and readable at full opacity with zero scroll-blocking animations.
+
+### Step 26 — Swipeable fanned card stacks for Learning Hub & Projects
+- Created reusable `src/components/FanDeck.tsx` stacking cards with circular side-peek offsets (`±14% ± 28px`, subtle rotation `±4.5deg`/`±9deg`, stepped scale & z-index) so left/right cards visibly fan out behind the active front card.
+- Supports touch/pointer left-right swipes with live drag feedback (`touch-action: pan-y`), clicking peeking side cards, keyboard `ArrowLeft`/`ArrowRight`, Prev/Next buttons, and index jump bars.
+- Converted `LearningHubSection` (`04 / Learning Hub Preview`, `Fan Stack 01`) and `ProjectsSection` (`05 / Student Project Showcase`, `Fan Stack 02`, keeping category `tablist` filtering intact) into `FanDeck` stacks inside `.sbg-deck-frame` containers.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
