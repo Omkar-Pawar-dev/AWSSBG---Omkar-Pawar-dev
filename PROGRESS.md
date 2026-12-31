@@ -40,7 +40,8 @@
 | 25 | Card-deck styling for Sections 3, 4 & 5 (Intro, Tracks, Events) | `feat/card-deck-sections` | `bdc0ff3` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`7d90bfb`) |
 | 26 | Swipeable fanned card stacks for Learning Hub & Projects | `feat/fan-card-decks` | `8e9873c` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`75f316c`) |
 | 27 | Differentiate visual rhythm across Sections 3–7 | `feat/varied-section-rhythms` | `98461e0` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`e9ef5fe`) |
-| 28 | Scroll-triggered unfold animation on `FanDeck` side cards | `feat/fandeck-scroll-unfold` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 28 | Scroll-triggered unfold animation on `FanDeck` side cards | `feat/fandeck-scroll-unfold` | `c99c06c` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`c891f01`) |
+| 29 | Distinct inverted light bands for Sections 3, 5 & 7 | `feat/distinct-light-bands` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -173,6 +174,12 @@
 - Updated `src/components/FanDeck.tsx` so side cards start neatly tucked right behind the single visible front card (`opacity: 0`, `scale(0.96)`, centered) while the front card stays 100% readable immediately.
 - Once the deck enters view (`IntersectionObserver`, `threshold: 0.28`, `rootMargin: '0px 0px -10% 0px'`), a brief `220ms` beat triggers the staggered spring fan-out (`cubic-bezier(0.34, 1.48, 0.64, 1)`, `540ms`) popping the peeking cards out to the left and right.
 - Skips tucked delay cleanly under `prefers-reduced-motion: reduce` and in environments without `IntersectionObserver`.
+
+### Step 29 — Distinct inverted light bands for Sections 3, 5 & 7
+- Created distinct light paper surfaces in `src/index.css` so the page strictly alternates **Dark ↔ Light** with zero identical backgrounds:
+  - **Section 3 (`IntroSection`):** Warm cream dot-matrix (`.bg-paper-cream`, `#F7F3E8`) with dark `#080808` index slips.
+  - **Section 5 (`EventsSection`):** Cool drafting-mint diagonal stripes (`.bg-paper-mint`, `#EAF2EF`) with dark `#080808` boarding-pass tickets and crisp `5px 5px 0 0 #080808` shadows.
+  - **Section 7 (`ProjectsSection`):** Neutral blueprint grid (`.bg-paper-zine`, `#F2F1EC`) with dark `#080808` fanned project cards.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

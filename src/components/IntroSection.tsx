@@ -12,23 +12,28 @@ const STAGGER_OFFSETS = ['lg:mr-10', 'lg:mx-5', 'lg:ml-10'] as const;
 
 export function IntroSection({ onOpenJoin }: IntroSectionProps) {
   return (
-    <section id="about" aria-labelledby="about-heading" className="bg-transparent py-20 sm:py-28">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="bg-paper-cream border-y-2 border-[#080808] py-20 text-[#080808] sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left: Open Editorial Manifesto Column (no outer box) */}
           <div className="space-y-5 lg:col-span-5 lg:sticky lg:top-24">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6200]">
+            <p className="inline-block bg-[#080808] px-2 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-[#FF6200]">
               01 / About AWS SBG
             </p>
             <h2
               id="about-heading"
-              className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl"
+              className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#080808] sm:text-4xl"
             >
               Not another college club.{' '}
-              <span className="text-[#FF6200]">A workshop floor</span> for student builders.
+              <span className="bg-[#FF6200] px-1.5 text-[#080808]">A workshop floor</span> for
+              student builders.
             </h2>
-            <p className="text-base leading-relaxed text-[#A3A3A3]">
-              <strong className="font-medium text-white">
+            <p className="text-base leading-relaxed text-[#333333]">
+              <strong className="font-semibold text-[#080808]">
                 AWS Student Build Guild (AWS SBG) @ RMDSTIC
               </strong>{' '}
               is our campus&apos;s founding student-led community dedicated to practical cloud
@@ -39,7 +44,7 @@ export function IntroSection({ onOpenJoin }: IntroSectionProps) {
               <button
                 type="button"
                 onClick={() => onOpenJoin('membership')}
-                className="sbg-btn-primary inline-flex cursor-pointer items-center gap-2 border border-white bg-white px-5 py-2.5 text-sm font-medium text-[#080808] hover:border-[#FF6200] hover:bg-[#FF6200]"
+                className="sbg-btn-primary inline-flex cursor-pointer items-center gap-2 border border-[#080808] bg-[#080808] px-5 py-2.5 text-sm font-medium text-white hover:border-[#080808] hover:bg-[#FF6200] hover:text-[#080808]"
               >
                 About Our Chapter &amp; Membership
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

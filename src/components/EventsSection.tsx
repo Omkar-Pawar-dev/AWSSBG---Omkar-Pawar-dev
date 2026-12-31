@@ -27,27 +27,27 @@ export function EventsSection({ onViewEvent, onRegisterEvent }: EventsSectionPro
     <section
       id="events"
       aria-labelledby="events-heading"
-      className="border-y border-white/80 bg-[#0D0D0D] py-20 sm:py-24"
+      className="bg-paper-mint border-y-2 border-[#080808] py-20 text-[#080808] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6200]">
+            <p className="inline-block bg-[#080808] px-2 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-[#34D399]">
               03 / Featured Events
             </p>
             <h2
               id="events-heading"
-              className="text-3xl font-bold tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl"
+              className="text-3xl font-bold tracking-[-0.03em] text-[#080808] sm:text-4xl"
             >
               Sessions built for laptops open,{' '}
-              <span className="text-[#A3A3A3]">not just slides.</span>
+              <span className="text-[#40524C]">not just slides.</span>
             </h2>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter events by status"
-            className="flex shrink-0 items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#3B3B3B]"
+            className="flex shrink-0 items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#080808]/25"
           >
             {TABS.map((tab) => {
               const selected = filter === tab.id;
@@ -59,8 +59,8 @@ export function EventsSection({ onViewEvent, onRegisterEvent }: EventsSectionPro
                   id={`events-tab-${tab.id}`}
                   aria-selected={selected}
                   onClick={() => setFilter(tab.id)}
-                  className={`sbg-tab shrink-0 cursor-pointer px-4 py-2.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                    selected ? 'text-white' : 'text-[#A3A3A3] hover:text-white'
+                  className={`sbg-tab shrink-0 cursor-pointer px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider transition-colors ${
+                    selected ? 'text-[#080808]' : 'text-[#40524C] hover:text-[#080808]'
                   }`}
                 >
                   {tab.label}
@@ -81,7 +81,7 @@ export function EventsSection({ onViewEvent, onRegisterEvent }: EventsSectionPro
             return (
               <article
                 key={event.id}
-                className="sbg-tile grid border border-[#3B3B3B] bg-[#080808] md:grid-cols-12"
+                className="sbg-tile grid border border-[#080808] bg-[#080808] text-[#F9F9F9] shadow-[5px_5px_0_0_#080808] md:grid-cols-12"
               >
                 {/* Left Stub Column */}
                 <div
