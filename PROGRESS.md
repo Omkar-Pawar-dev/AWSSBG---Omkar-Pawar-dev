@@ -33,7 +33,8 @@
 | 18 | Remove theme switcher & lock `Tactile Zine` theme | `feat/lock-zine-theme` | `86b8dd4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`2e9d9c2`) |
 | 19 | Curtain-fall intro animation (`CurtainIntro`) | `feat/curtain-intro` | `c051e65` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`536e44b`) |
 | 20 | Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy | `feat/scroll-animations` | `e23db55` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`f5dabca`) |
-| 21 | Multi-directional converging reveals & mouse-tracking backdrop | `feat/multidir-motion-backdrop` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 21 | Multi-directional converging reveals & mouse-tracking backdrop | `feat/multidir-motion-backdrop` | `79b7295` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`1cfd501`) |
+| 22 | Tune scroll-reveal ranges to center-stage focal zone | `fix/center-stage-reveals` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -130,6 +131,10 @@
 - Added `src/components/InteractiveBackdrop.tsx`: fixed pointer-events-none layer behind content featuring a mouse-tracking `#FF6200` spotlight grid, subtle chromatic radial glow, and 10 continuously drifting sharp `0px` geometric shards with opposite mouse-parallax depth (lerped `requestAnimationFrame`, respects `prefers-reduced-motion: reduce`, skips touch/jsdom).
 - Expanded `RevealVariant` with `from-left`, `from-right`, `from-top`, and `pop-in` in `src/hooks/useReveal.ts` and `src/index.css` (both `view()` timeline and `IntersectionObserver` fallback).
 - Choreographed alternating multi-directional arrivals across `CommunityStats`, `IntroSection`, `TracksSection`, `EventsSection`, `LearningHubSection`, `ProjectsSection`, `ChapterSection`, and `CommunityCta`, and opened semi-transparent section layers so the live backdrop shines through cleanly.
+
+### Step 22 — Tune scroll-reveal ranges to center-stage focal zone
+- Updated CSS `view()` `animation-range` in `src/index.css` from `entry 2% entry 36%` to `entry 18–22% cover 38–46%` so animations visibly play and settle as elements rise into the middle of the viewport instead of finishing in the bottom 10%.
+- Updated `IntersectionObserver` fallback in `src/hooks/useReveal.ts` to `{ rootMargin: '0px 0px -22% 0px', threshold: 0.18 }` for consistent focal-zone triggering.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

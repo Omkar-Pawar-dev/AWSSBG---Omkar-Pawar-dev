@@ -41,7 +41,7 @@ export function useReveal<T extends HTMLElement>(variant: RevealVariant = 'up') 
           }
         }
       },
-      { threshold: 0.1 },
+      { rootMargin: '0px 0px -22% 0px', threshold: 0.18 },
     );
 
     observer.observe(el);
