@@ -31,6 +31,7 @@ export function useReveal<T extends HTMLElement>(variant: RevealVariant = 'up') 
       return;
     }
 
+    const isMobile = window.innerWidth < 768;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -41,7 +42,9 @@ export function useReveal<T extends HTMLElement>(variant: RevealVariant = 'up') 
           }
         }
       },
-      { rootMargin: '0px 0px -22% 0px', threshold: 0.18 },
+      isMobile
+        ? { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+        : { rootMargin: '0px 0px -22% 0px', threshold: 0.18 },
     );
 
     observer.observe(el);
