@@ -319,37 +319,37 @@
     .reveal-block.reveal-up {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry 4% entry 34%;
+      animation-range: entry 18% cover 42%;
     }
     .reveal-block.reveal-wipe {
       animation: reveal-wipe linear both;
       animation-timeline: view();
-      animation-range: entry 2% entry 32%;
+      animation-range: entry 15% cover 38%;
     }
     .reveal-block.reveal-tilt-snap {
       animation: reveal-tilt-snap linear both;
       animation-timeline: view();
-      animation-range: entry 2% entry 36%;
+      animation-range: entry 20% cover 45%;
     }
     .reveal-block.reveal-from-left {
       animation: reveal-from-left linear both;
       animation-timeline: view();
-      animation-range: entry 2% entry 38%;
+      animation-range: entry 20% cover 46%;
     }
     .reveal-block.reveal-from-right {
       animation: reveal-from-right linear both;
       animation-timeline: view();
-      animation-range: entry 2% entry 38%;
+      animation-range: entry 20% cover 46%;
     }
     .reveal-block.reveal-from-top {
       animation: reveal-from-top linear both;
       animation-timeline: view();
-      animation-range: entry 2% entry 34%;
+      animation-range: entry 18% cover 42%;
     }
     .reveal-block.reveal-pop-in {
       animation: reveal-pop-in linear both;
       animation-timeline: view();
-      animation-range: entry 2% entry 36%;
+      animation-range: entry 22% cover 46%;
     }
   }
 
