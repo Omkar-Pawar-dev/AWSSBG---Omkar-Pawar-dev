@@ -397,35 +397,78 @@
     }
   }
 
-  /* Hero scroll-linked parallax depth */
-  @supports (animation-timeline: scroll()) {
-    @keyframes hero-console-drift {
-      from {
-        transform: translate3d(0, 0, 0);
-      }
-      to {
-        transform: translate3d(0, -48px, 0);
-      }
-    }
-    @keyframes hero-copy-drift {
-      from {
-        transform: translate3d(0, 0, 0);
-        opacity: 1;
-      }
-      to {
-        transform: translate3d(0, -24px, 0);
-        opacity: 0.72;
+  /* Mobile motion polish: tight vertical reveals, zero off-screen wobble or stuck opacity */
+  @media (max-width: 767px) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .reveal-block.reveal-up,
+      .reveal-block.reveal-wipe,
+      .reveal-block.reveal-tilt-snap,
+      .reveal-block.reveal-from-left,
+      .reveal-block.reveal-from-right,
+      .reveal-block.reveal-from-top,
+      .reveal-block.reveal-pop-in {
+        animation: reveal-up linear both;
+        animation-timeline: view();
+        animation-range: entry 4% entry 28%;
       }
     }
-    .sbg-hero-parallax-console {
-      animation: hero-console-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 640px;
+
+    .reveal-block.reveal-pending.reveal-from-left,
+    .reveal-block.reveal-pending.reveal-from-right,
+    .reveal-block.reveal-pending.reveal-from-top,
+    .reveal-block.reveal-pending.reveal-tilt-snap,
+    .reveal-block.reveal-pending.reveal-pop-in,
+    .reveal-block.reveal-pending.reveal-wipe,
+    .reveal-block.reveal-pending.reveal-up {
+      transform: translate3d(0, 14px, 0);
+      clip-path: none;
+      transition: opacity 0.35s ease-out, transform 0.35s ease-out;
     }
+
+    .reveal-block.reveal-pending.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+
+    .sbg-hero-parallax-console,
     .sbg-hero-parallax-copy {
-      animation: hero-copy-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 640px;
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+
+  /* Hero scroll-linked parallax depth (desktop) */
+  @media (min-width: 768px) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes hero-console-drift {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(0, -48px, 0);
+        }
+      }
+      @keyframes hero-copy-drift {
+        from {
+          transform: translate3d(0, 0, 0);
+          opacity: 1;
+        }
+        to {
+          transform: translate3d(0, -24px, 0);
+          opacity: 0.72;
+        }
+      }
+      .sbg-hero-parallax-console {
+        animation: hero-console-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 640px;
+      }
+      .sbg-hero-parallax-copy {
+        animation: hero-copy-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 640px;
+      }
     }
   }
 }
@@ -471,6 +514,17 @@ html.lenis body {
   --py: 0px;
   transform: translate3d(var(--px), var(--py), 0);
   will-change: transform;
+}
+
+/* Disable frozen cursor spotlight on touch/mobile screens */
+@media (hover: none), (max-width: 767px) {
+  .sbg-mouse-grid,
+  .sbg-mouse-glow {
+    display: none;
+  }
+  .sbg-shard-wrap {
+    opacity: 0.35;
+  }
 }
 
 @keyframes drift-a {
@@ -626,6 +680,28 @@ dialog.sbg-dialog[open]::backdrop {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition: opacity 240ms ease-in, transform 320ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Decorative scroll-jiggle mascots (ScrollBuddies) */
+.sbg-buddy {
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+@keyframes buddy-hop {
+  0%, 100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -16px;
+  }
+  70% {
+    translate: 0 -6px;
+  }
+}
+
+.sbg-buddy-hop {
+  animation: buddy-hop 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .sbg-curtain-brand-exit {

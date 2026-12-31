@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CurtainIntro } from './components/CurtainIntro';
 import { InteractiveBackdrop } from './components/InteractiveBackdrop';
+import { ScrollBuddies } from './components/ScrollBuddies';
 import { BuilderTicker } from './components/BuilderTicker';
 import { CommunityStats } from './components/CommunityStats';
 import { IntroSection } from './components/IntroSection';
@@ -70,6 +71,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[#080808] text-[#F9F9F9]">
       <InteractiveBackdrop />
+      <ScrollBuddies />
       <CurtainIntro />
       <a
         href="#main-content"
@@ -81,7 +83,7 @@ export default function App() {
       <div className="relative z-10">
         <Navbar onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
 
-        <main id="main-content">
+        <main id="main-content" className="overflow-x-clip">
           <Hero onOpenJoin={(intent) => openJoin(intent ?? 'join')} />
           <BuilderTicker />
           <CommunityStats />
