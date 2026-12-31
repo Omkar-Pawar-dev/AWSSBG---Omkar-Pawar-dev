@@ -46,6 +46,14 @@ export function FanDeck({
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isFanned, setIsFanned] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true;
+    if (typeof IntersectionObserver === 'undefined') return true;
+    return false;
+  });
+  const [hasSettled, setHasSettled] = useState(isFanned);
+  const shellRef = useRef<HTMLDivElement | null>(null);
   const pointerStartX = useRef<number | null>(null);
   const pointerId = useRef<number | null>(null);
 
@@ -57,6 +65,41 @@ export function FanDeck({
     setDragX(0);
     setIsDragging(false);
   }, [resetKey, total]);
+
+  useEffect(() => {
+    if (isFanned) return;
+    const node = shellRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsFanned(true);
+      setHasSettled(true);
+      return;
+    }
+
+    let delayTimer: number | undefined;
+    let settleTimer: number | undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          delayTimer = window.setTimeout(() => {
+            setIsFanned(true);
+            settleTimer = window.setTimeout(() => {
+              setHasSettled(true);
+            }, 620);
+          }, 220);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.28 },
+    );
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (delayTimer) window.clearTimeout(delayTimer);
+      if (settleTimer) window.clearTimeout(settleTimer);
+    };
+  }, [isFanned]);
 
   if (total === 0) return null;
 
@@ -112,6 +155,7 @@ export function FanDeck({
 
   return (
     <div
+      ref={shellRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
@@ -140,21 +184,28 @@ export function FanDeck({
           const extraDrag = isActive && isDragging ? dragX * 0.85 : isDragging ? dragX * 0.12 : 0;
           const extraRot = isActive && isDragging ? Math.max(-6, Math.min(6, dragX * 0.03)) : 0;
 
-          // Side peek offsets: left cards fan left, right cards fan right
-          const txPercent = offset * 14;
-          const txPx = offset * 28 + extraDrag;
-          const tyPx = abs * 10;
-          const rotDeg = offset * 4.5 + extraRot;
-          const scale = Math.max(0.84, 1 - abs * 0.07);
+          // Tucked state: front card is 100% readable; side cards hide neatly behind it
+          // Fanned state: side cards spring outward to peek from left & right
+          const fanActive = isFanned || isActive;
+          const txPercent = fanActive ? offset * 14 : 0;
+          const txPx = fanActive ? offset * 28 + extraDrag : extraDrag;
+          const tyPx = fanActive ? abs * 10 : Math.min(abs * 3, 6);
+          const rotDeg = fanActive ? offset * 4.5 + extraRot : 0;
+          const scale = fanActive ? Math.max(0.84, 1 - abs * 0.07) : 0.96;
           const zIndex = 30 - abs * 10;
-          const opacity = !isVisible ? 0 : isActive ? 1 : abs === 1 ? 0.92 : 0.72;
+          const opacity = !isVisible ? 0 : isActive ? 1 : !isFanned ? 0 : abs === 1 ? 0.92 : 0.72;
+          const transitionStr = isDragging
+            ? 'none'
+            : !hasSettled && !isActive
+              ? `transform 540ms cubic-bezier(0.34, 1.48, 0.64, 1) ${abs * 60}ms, opacity 320ms ease ${abs * 45}ms, box-shadow 200ms ease, border-color 200ms ease`
+              : 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, box-shadow 200ms ease, border-color 200ms ease';
 
           return (
             <div
               key={item.id}
               data-fan-offset={offset}
               onClick={() => {
-                if (!isActive && isVisible && Math.abs(dragX) < 10) {
+                if (!isActive && isVisible && isFanned && Math.abs(dragX) < 10) {
                   setActiveIndex(idx);
                 }
               }}
@@ -164,10 +215,8 @@ export function FanDeck({
                   zIndex,
                   opacity,
                   transform: `translate3d(calc(${txPercent}% + ${txPx}px), ${tyPx}px, 0) rotate(${rotDeg}deg) scale(${scale})`,
-                  pointerEvents: isVisible ? 'auto' : 'none',
-                  transition: isDragging
-                    ? 'none'
-                    : 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, box-shadow 200ms ease, border-color 200ms ease',
+                  pointerEvents: isVisible && (isActive || isFanned) ? 'auto' : 'none',
+                  transition: transitionStr,
                 } as CSSProperties
               }
               className={`sbg-fan-card ${isActive ? 'sbg-fan-card-active' : 'cursor-pointer'} w-full max-w-[34rem] ${
