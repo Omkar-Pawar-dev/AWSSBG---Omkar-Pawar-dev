@@ -21,6 +21,7 @@ interface FanDeckProps {
   ariaLabel: string;
   accent?: string;
   minHeightClass?: string;
+  cardWidthClass?: string;
   resetKey?: string;
   tone?: 'dark' | 'light';
 }
@@ -39,10 +40,15 @@ export function FanDeck({
   ariaLabel,
   accent = '#FF6200',
   minHeightClass = 'min-h-[340px] sm:min-h-[320px]',
+  cardWidthClass = 'max-w-[34rem]',
   resetKey,
   tone = 'dark',
 }: FanDeckProps) {
   const isLight = tone === 'light';
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(max-width: 767px)').matches;
+  });
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -65,6 +71,15 @@ export function FanDeck({
     setDragX(0);
     setIsDragging(false);
   }, [resetKey, total]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (isFanned) return;
@@ -187,13 +202,17 @@ export function FanDeck({
           // Tucked state: front card is 100% readable; side cards hide neatly behind it
           // Fanned state: side cards spring outward to peek from left & right
           const fanActive = isFanned || isActive;
-          const txPercent = fanActive ? offset * 14 : 0;
-          const txPx = fanActive ? offset * 28 + extraDrag : extraDrag;
-          const tyPx = fanActive ? abs * 10 : Math.min(abs * 3, 6);
-          const rotDeg = fanActive ? offset * 4.5 + extraRot : 0;
-          const scale = fanActive ? Math.max(0.84, 1 - abs * 0.07) : 0.96;
+          const stepPercent = isMobile ? 16 : 14;
+          const stepPx = isMobile ? 12 : 28;
+          const stepRot = isMobile ? 3.5 : 4.5;
+          const stepScale = isMobile ? 0.09 : 0.07;
+          const txPercent = fanActive ? offset * stepPercent : 0;
+          const txPx = fanActive ? offset * stepPx + extraDrag : extraDrag;
+          const tyPx = fanActive ? abs * (isMobile ? 6 : 10) : Math.min(abs * 3, 6);
+          const rotDeg = fanActive ? offset * stepRot + extraRot : 0;
+          const scale = fanActive ? Math.max(0.8, 1 - abs * stepScale) : 0.96;
           const zIndex = 30 - abs * 10;
-          const opacity = !isVisible ? 0 : isActive ? 1 : !isFanned ? 0 : abs === 1 ? 0.92 : 0.72;
+          const opacity = !isVisible ? 0 : isActive ? 1 : !isFanned ? 0 : abs === 1 ? 0.92 : 0.68;
           const transitionStr = isDragging
             ? 'none'
             : !hasSettled && !isActive
@@ -219,7 +238,7 @@ export function FanDeck({
                   transition: transitionStr,
                 } as CSSProperties
               }
-              className={`sbg-fan-card ${isActive ? 'sbg-fan-card-active' : 'cursor-pointer'} w-full max-w-[34rem] ${
+              className={`sbg-fan-card ${isActive ? 'sbg-fan-card-active' : 'cursor-pointer'} w-[78%] sm:w-[86%] md:w-full ${cardWidthClass} ${
                 isActive ? 'relative' : 'absolute'
               }`}
               aria-hidden={!isActive}

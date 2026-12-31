@@ -19,53 +19,77 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
       accent,
       label: item.title,
       render: (isActive: boolean) => (
-        <article className="flex h-full flex-col">
-          {/* Colored Header Bar */}
-          <div
-            className="flex items-center justify-between border-b border-[#3B3B3B] px-4 py-2"
-            style={{ backgroundColor: accent }}
+        <article className="relative flex min-h-[340px] flex-col justify-between overflow-hidden">
+          {/* Oversized Chapter Watermark */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -right-2 top-8 font-mono text-[7rem] font-bold leading-none opacity-[0.06]"
+            style={{ color: accent }}
           >
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#080808]">
-              Guide 0{idx + 1} / 0{LEARNING_HUB.length}
+            0{idx + 1}
+          </span>
+
+          {/* Thin Accent Top Rule + Pocket Manual Metadata */}
+          <div style={{ borderTopColor: accent }} className="border-t-4 px-5 pt-4 pb-3 flex items-center justify-between gap-2 border-b border-b-[#242424]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: accent }}>
+              Field Guide 0{idx + 1}
             </span>
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#080808]">
-              {item.level} {isActive ? '• FRONT' : ''}
+            <span className="border border-[#3B3B3B] bg-[#161616] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#F9F9F9]">
+              {item.level}
             </span>
           </div>
 
-          {/* Card Body */}
-          <div className="flex flex-1 flex-col justify-between gap-5 p-6">
-            <div className="space-y-3.5">
-              <div className="flex items-center gap-3">
-                <div
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center border bg-[#161616]"
-                  style={{ borderColor: accent, color: accent }}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FF6200]">
-                  {item.category} • {item.duration}
-                </p>
+          {/* Portrait Body */}
+          <div className="relative z-10 flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+            <div className="space-y-3">
+              <div
+                className="inline-flex h-11 w-11 items-center justify-center border bg-[#141414]"
+                style={{ borderColor: accent, color: accent }}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
 
-              <h3 className="font-mono text-xl font-normal text-white">{item.title}</h3>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
+                  {item.category} • {item.duration}
+                </p>
+                <h3 className="mt-1 text-2xl font-bold tracking-[-0.02em] text-white">
+                  {item.title}
+                </h3>
+              </div>
 
               <p className="text-sm leading-relaxed text-[#A3A3A3]">{item.description}</p>
             </div>
 
-            <ul
-              className="flex flex-wrap gap-2 border-t border-[#242424] pt-3"
-              aria-label={`${item.title} topics`}
-            >
-              {item.topics.map((topic) => (
-                <li
-                  key={topic}
-                  className="border border-[#3B3B3B] bg-[#161616] px-2 py-0.5 font-mono text-[11px] text-[#F9F9F9]"
-                >
-                  #{topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-3">
+              <ul
+                className="flex flex-wrap gap-1.5"
+                aria-label={`${item.title} topics`}
+              >
+                {item.topics.map((topic) => (
+                  <li
+                    key={topic}
+                    className="font-mono text-[11px] text-[#E5E5E5]"
+                  >
+                    #{topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Pocket-Handbook Progress Segments */}
+              <div className="flex gap-1 pt-1" aria-hidden="true">
+                {LEARNING_HUB.map((seg, segIdx) => (
+                  <span
+                    key={seg.id}
+                    className="h-1 flex-1"
+                    style={{
+                      backgroundColor: segIdx <= idx ? accent : '#242424',
+                      opacity: isActive ? 1 : 0.65,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </article>
       ),
@@ -92,8 +116,8 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
             <span className="text-[#44B9D6]">by builders, for builders.</span>
           </h2>
           <p className="text-base leading-relaxed text-[#A3A3A3]">
-            Swipe through our starter deck covering AWS fundamentals, cloud roadmaps, tutorials,
-            service cheatsheets, and certification prep.
+            Swipe through our pocket field guides covering AWS fundamentals, cloud roadmaps,
+            tutorials, service cheatsheets, and certification prep.
           </p>
           <div className="pt-1">
             <button
@@ -112,7 +136,8 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
             items={deckItems}
             ariaLabel="Learning Hub guides deck"
             accent="#44B9D6"
-            minHeightClass="min-h-[340px]"
+            minHeightClass="min-h-[380px]"
+            cardWidthClass="max-w-[26rem]"
           />
         </div>
       </div>
