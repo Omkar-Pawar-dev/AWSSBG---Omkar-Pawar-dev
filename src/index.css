@@ -229,15 +229,39 @@
   animation-play-state: paused !important;
 }
 
-/* Scroll-driven reveal with IntersectionObserver fallback */
+/* Scroll-driven reveal presets with IntersectionObserver fallback */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-tilt-snap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) rotate(-0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 
@@ -248,24 +272,90 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .reveal-block {
+    .reveal-block.reveal-up {
       animation: reveal-up linear both;
       animation-timeline: view();
       animation-range: entry 4% entry 34%;
     }
+    .reveal-block.reveal-wipe {
+      animation: reveal-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 32%;
+    }
+    .reveal-block.reveal-tilt-snap {
+      animation: reveal-tilt-snap linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 36%;
+    }
   }
 
   @supports not ((animation-timeline: view()) and (animation-range: entry)) {
-    .reveal-block.reveal-pending {
+    .reveal-block.reveal-pending.reveal-up {
       opacity: 0;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    }
+    .reveal-block.reveal-pending.reveal-wipe {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      transform: translate3d(-10px, 0, 0);
+      transition: opacity 0.5s ease-out, clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease-out;
+    }
+    .reveal-block.reveal-pending.reveal-tilt-snap {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) rotate(-0.8deg);
+      transition: opacity 0.45s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-block.reveal-pending.is-visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      clip-path: inset(0 0 0 0);
+      transform: translate3d(0, 0, 0) rotate(0deg);
     }
   }
+
+  /* Hero scroll-linked parallax depth */
+  @supports (animation-timeline: scroll()) {
+    @keyframes hero-console-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, -48px, 0);
+      }
+    }
+    @keyframes hero-copy-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      to {
+        transform: translate3d(0, -24px, 0);
+        opacity: 0.72;
+      }
+    }
+    .sbg-hero-parallax-console {
+      animation: hero-console-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 640px;
+    }
+    .sbg-hero-parallax-copy {
+      animation: hero-copy-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 640px;
+    }
+  }
+}
+
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 /* Native <dialog> modal — strict 0px corners, tactile hard-offset shadow */

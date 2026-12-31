@@ -31,7 +31,7 @@ export function EventsSection({ onViewEvent, onRegisterEvent }: EventsSectionPro
       className="border-t border-[#3B3B3B] bg-[#080808] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="wipe">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF6200]">

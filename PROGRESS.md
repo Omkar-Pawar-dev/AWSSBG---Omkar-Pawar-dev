@@ -31,7 +31,8 @@
 | 16 | Match exact live `builder.aws.com` dark theme & `0px` corners | `feat/builder-center-exact-theme` | `c724e98` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`33b3683`) |
 | 17 | Floating dual-theme switcher (`Tactile Zine` ↔ `Builder Grid`) | `feat/theme-switcher` | `1052e7d` | Done | `typecheck`, `1 file / 7 tests`, `build` | Superseded by Step 18 |
 | 18 | Remove theme switcher & lock `Tactile Zine` theme | `feat/lock-zine-theme` | `86b8dd4` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`2e9d9c2`) |
-| 19 | Curtain-fall intro animation (`CurtainIntro`) | `feat/curtain-intro` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 19 | Curtain-fall intro animation (`CurtainIntro`) | `feat/curtain-intro` | `c051e65` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`536e44b`) |
+| 20 | Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy | `feat/scroll-animations` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -116,6 +117,13 @@
 ### Step 19 — Curtain-fall intro animation (`CurtainIntro`)
 - Added `src/components/CurtainIntro.tsx`: a brief (~1.48s total) 4-panel staggered vertical curtain fall with the `AWS SBG @ RMDSTIC` pixel-block lockup and `2px` loading bar in `Tactile Zine` style (`#FF6200`, `#B052FF`, `#44B9D6`, `#34D399` bottom edges, strict `0px` corners).
 - Compositor-only `transform`/`opacity` animations in `src/index.css`; tap-to-skip, `aria-hidden="true"`, respects `prefers-reduced-motion: reduce`, and unmounts cleanly once finished.
+
+### Step 20 — Lenis smooth scroll, `wipe`/`tilt-snap` reveals, parallax & nav spy
+- Installed `lenis` and added `src/hooks/useLenis.ts` for silky wheel/anchor smooth scrolling (disabled under `prefers-reduced-motion: reduce` and skipped in `jsdom`).
+- Upgraded `src/hooks/useReveal.ts`, `src/components/Reveal.tsx`, and `src/index.css` with `up`, `wipe` (`clip-path`), and `tilt-snap` (`translate3d` + `-0.8deg` settle) presets plus `delay` stagger support across both CSS `view()` timelines and `IntersectionObserver` fallback.
+- Added CSS `scroll()`-linked parallax depth on the Hero copy and terminal console (`Hero.tsx`).
+- Applied staggered `tilt-snap` tile cascades and `wipe` section headings across `CommunityStats`, `IntroSection`, `TracksSection`, `EventsSection`, `LearningHubSection`, `ProjectsSection`, `ChapterSection`, and `CommunityCta`.
+- Added active-section scroll-spy (`IntersectionObserver` + sharp `#FF6200` underline) in `Navbar.tsx`.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.

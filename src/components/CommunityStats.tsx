@@ -10,7 +10,7 @@ export function CommunityStats() {
       className="border-b border-[#3B3B3B] bg-[#080808] py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
+        <Reveal variant="wipe">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2
               id="stats-heading"
@@ -23,24 +23,26 @@ export function CommunityStats() {
               Verified numbers only — live counts publish after launch
             </p>
           </div>
-
-          <dl className="grid grid-cols-2 gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-3 lg:grid-cols-6">
-            {COMMUNITY_STATS.map((stat) => (
-              <div
-                key={stat.id}
-                className="bg-[#080808] p-4 transition-colors hover:bg-[#121212]"
-              >
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
-                  {stat.label}
-                </dt>
-                <dd className="mt-2 font-mono text-2xl font-normal text-white sm:text-3xl">
-                  {stat.value}
-                </dd>
-                <p className="mt-1 font-mono text-[10px] text-[#737373]">{stat.note}</p>
-              </div>
-            ))}
-          </dl>
         </Reveal>
+
+        <dl className="grid grid-cols-2 gap-px bg-[#3B3B3B] border border-[#3B3B3B] sm:grid-cols-3 lg:grid-cols-6">
+          {COMMUNITY_STATS.map((stat, idx) => (
+            <Reveal
+              key={stat.id}
+              variant="tilt-snap"
+              delay={idx * 45}
+              className="bg-[#080808] p-4 transition-colors hover:bg-[#121212]"
+            >
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
+                {stat.label}
+              </dt>
+              <dd className="mt-2 font-mono text-2xl font-normal text-white sm:text-3xl">
+                {stat.value}
+              </dd>
+              <p className="mt-1 font-mono text-[10px] text-[#737373]">{stat.note}</p>
+            </Reveal>
+          ))}
+        </dl>
       </div>
     </section>
   );

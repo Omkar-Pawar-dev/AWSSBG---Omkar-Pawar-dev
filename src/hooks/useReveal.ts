@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useReveal<T extends HTMLElement>() {
+export type RevealVariant = 'up' | 'wipe' | 'tilt-snap';
+
+export function useReveal<T extends HTMLElement>(variant: RevealVariant = 'up') {
   const ref = useRef<T | null>(null);
   const [usesFallback] = useState(() => {
     if (typeof window === 'undefined' || typeof CSS === 'undefined' || !CSS.supports) {
@@ -10,8 +12,8 @@ export function useReveal<T extends HTMLElement>() {
   });
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return true;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return reduced || !usesFallback;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    return Boolean(reduced) || !usesFallback;
   });
 
   useEffect(() => {
@@ -39,9 +41,10 @@ export function useReveal<T extends HTMLElement>() {
     return () => observer.disconnect();
   }, [usesFallback, visible]);
 
+  const variantClass = `reveal-${variant}`;
   const className = usesFallback
-    ? `reveal-block reveal-pending${visible ? ' is-visible' : ''}`
-    : 'reveal-block';
+    ? `reveal-block ${variantClass} reveal-pending${visible ? ' is-visible' : ''}`
+    : `reveal-block ${variantClass}`;
 
   return { ref, className };
 }
