@@ -790,3 +790,58 @@ dialog.sbg-dialog[open]::backdrop {
     transform: none;
   }
 }
+
+/* Fanned swipeable card stack (Learning Hub & Projects) — strict 0px corners */
+.sbg-fan-stage {
+  touch-action: pan-y;
+}
+
+.sbg-fan-card {
+  border: 1px solid #3B3B3B;
+  background-color: #080808;
+  box-shadow: 5px 5px 0 0 var(--card-accent, #FF6200);
+  will-change: transform, opacity;
+}
+
+.sbg-fan-card:not(.sbg-fan-card-active):hover {
+  border-color: var(--card-accent, #FF6200);
+}
+
+.sbg-fan-card-active {
+  border-color: var(--card-accent, #FF6200);
+  background-color: #0E0E0E;
+  box-shadow: 8px 8px 0 0 var(--card-accent, #FF6200);
+}
+
+@media (max-width: 639px) {
+  .sbg-fan-card-active {
+    box-shadow: 5px 5px 0 0 var(--card-accent, #FF6200);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbg-fan-card {
+    transition: none !important;
+  }
+}
+
+/* Inverted paper-zine blueprint surface (breaks dark-on-dark repetition) */
+.bg-paper-zine {
+  background-color: #F2F1EC;
+  background-image:
+    linear-gradient(to right, rgba(8, 8, 8, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 8, 8, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Horizontal boarding-pass vertical perforation (desktop) */
+@media (min-width: 768px) {
+  .sbg-pass-stub-divider {
+    border-right: 1px dashed #5C5C5C;
+  }
+}
+@media (max-width: 767px) {
+  .sbg-pass-stub-divider {
+    border-bottom: 1px dashed #5C5C5C;
+  }
+}
