@@ -834,6 +834,25 @@ dialog.sbg-dialog[open]::backdrop {
   background-size: 32px 32px;
 }
 
+/* Warm cream dot-matrix paper surface (Section 3: About) */
+.bg-paper-cream {
+  background-color: #F7F3E8;
+  background-image: radial-gradient(rgba(8, 8, 8, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Cool drafting-mint diagonal-stripe paper surface (Section 5: Events) */
+.bg-paper-mint {
+  background-color: #EAF2EF;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(8, 8, 8, 0.04) 0px,
+    rgba(8, 8, 8, 0.04) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+}
+
 /* Horizontal boarding-pass vertical perforation (desktop) */
 @media (min-width: 768px) {
   .sbg-pass-stub-divider {
