@@ -41,7 +41,8 @@
 | 26 | Swipeable fanned card stacks for Learning Hub & Projects | `feat/fan-card-decks` | `8e9873c` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`75f316c`) |
 | 27 | Differentiate visual rhythm across Sections 3–7 | `feat/varied-section-rhythms` | `98461e0` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`e9ef5fe`) |
 | 28 | Scroll-triggered unfold animation on `FanDeck` side cards | `feat/fandeck-scroll-unfold` | `c99c06c` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`c891f01`) |
-| 29 | Distinct inverted light bands for Sections 3, 5 & 7 | `feat/distinct-light-bands` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
+| 29 | Distinct inverted light bands for Sections 3, 5 & 7 | `feat/distinct-light-bands` | `fb0c59e` | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only (`19cac78`) |
+| 30 | Distinct `FanDeck` centerpieces & mobile side-peek visibility | `feat/distinct-fan-centerpieces-mobile` | _pending_ | Done | `typecheck`, `1 file / 6 tests`, `build` | Local only |
 
 ## Step Details
 
@@ -180,6 +181,11 @@
   - **Section 3 (`IntroSection`):** Warm cream dot-matrix (`.bg-paper-cream`, `#F7F3E8`) with dark `#080808` index slips.
   - **Section 5 (`EventsSection`):** Cool drafting-mint diagonal stripes (`.bg-paper-mint`, `#EAF2EF`) with dark `#080808` boarding-pass tickets and crisp `5px 5px 0 0 #080808` shadows.
   - **Section 7 (`ProjectsSection`):** Neutral blueprint grid (`.bg-paper-zine`, `#F2F1EC`) with dark `#080808` fanned project cards.
+
+### Step 30 — Distinct `FanDeck` centerpieces & mobile side-peek visibility
+- Gave `FanDeck.tsx` a `cardWidthClass` prop and responsive mobile widths (`w-[78%] sm:w-[86%] md:w-full`) plus mobile-tuned fan offsets (`16% + 12px`, `3.5deg`) so adjacent peeking cards are clearly visible on small phone screens instead of hiding behind the center card.
+- **Section 6 (`LearningHubSection`):** Tall portrait **pocket field-guide card** (`max-w-[26rem]`) with oversized chapter watermark (`01`–`05`), `border-t-4` accent header, `#topic` hashtags, and bottom progress segments.
+- **Section 7 (`ProjectsSection`):** Wide landscape **repo/terminal window card** (`max-w-[40rem]`) with `~/projects/...` titlebar, `main` branch badge, preview strip, and inverted white `View Project` CTA.
 
 ## Future Evolution Agenda
 - `[ACTIVE]` Replace preview/founding-chapter placeholder stats, events, projects, and leadership roster with official verified AWS SBG @ RMDSTIC data once confirmed.
