@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { ArrowRight, FolderGit2 } from 'lucide-react';
 import { STUDENT_PROJECTS, type ProjectItem } from '../data/siteData';
 import { FanDeck } from './FanDeck';
@@ -94,86 +94,77 @@ export function ProjectsSection({ onViewProject }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-t border-[#3B3B3B] bg-transparent py-20 sm:py-24"
+      className="bg-paper-zine border-y-2 border-[#080808] py-20 text-[#080808] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className="sbg-deck-frame p-6 sm:p-8 lg:p-10"
-          style={{ '--deck-accent': '#FF6200' } as CSSProperties}
-        >
-          <div className="flex flex-col gap-6 border-b border-[#3B3B3B] pb-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#FF6200] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#080808]">
-                  Fan Stack 02
-                </span>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF6200]">
-                  05 / Student Project Showcase
-                </p>
-              </div>
-              <h2
-                id="projects-heading"
-                className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
-              >
-                Proof of work over{' '}
-                <span className="text-[#A3A3A3]">certificates on paper.</span>
-              </h2>
-              <p className="text-base leading-relaxed text-[#A3A3A3]">
-                Preview starter kits and concept builds our squads are shipping. Student
-                submissions open with the Founding Chapter kickoff.
-              </p>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Filter student projects by category"
-              className="flex shrink-0 items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#3B3B3B]"
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="inline-block bg-[#080808] px-2 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-[#FF6200]">
+              05 / Student Project Showcase
+            </p>
+            <h2
+              id="projects-heading"
+              className="text-3xl font-bold tracking-[-0.03em] text-[#080808] sm:text-4xl"
             >
-              {CATEGORIES.map((item) => {
-                const selected = category === item;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    role="tab"
-                    id={`project-tab-${item}`}
-                    aria-selected={selected}
-                    onClick={() => setCategory(item)}
-                    className={`sbg-tab shrink-0 cursor-pointer px-3.5 py-2.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                      selected ? 'text-white' : 'text-[#A3A3A3] hover:text-white'
-                    }`}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-            </div>
+              Proof of work over{' '}
+              <span className="text-[#525252]">certificates on paper.</span>
+            </h2>
+            <p className="text-base leading-relaxed text-[#404040]">
+              Dark builder cards popping off the blueprint grid. Filter by track and swipe
+              through what our squads are shipping.
+            </p>
           </div>
 
           <div
-            role="tabpanel"
-            aria-labelledby={`project-tab-${category}`}
-            className="mt-6"
+            role="tablist"
+            aria-label="Filter student projects by category"
+            className="flex shrink-0 items-center gap-1 overflow-x-auto no-scrollbar border-b border-[#080808]/25"
           >
-            <FanDeck
-              items={deckItems}
-              ariaLabel="Student project showcase deck"
-              accent="#FF6200"
-              minHeightClass="min-h-[340px]"
-              resetKey={category}
-            />
+            {CATEGORIES.map((item) => {
+              const selected = category === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  id={`project-tab-${item}`}
+                  aria-selected={selected}
+                  onClick={() => setCategory(item)}
+                  className={`sbg-tab shrink-0 cursor-pointer px-3.5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider transition-colors ${
+                    selected ? 'text-[#080808]' : 'text-[#525252] hover:text-[#080808]'
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
           </div>
+        </div>
 
-          <div className="mt-6 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setCategory('All')}
-              className="inline-flex cursor-pointer items-center gap-2 border border-[#3B3B3B] bg-[#080808] px-5 py-2 text-sm font-medium text-white transition-colors hover:border-white hover:bg-[#121212]"
-            >
-              Explore All Projects
-              <ArrowRight className="h-4 w-4 text-[#FF6200]" aria-hidden="true" />
-            </button>
-          </div>
+        <div
+          role="tabpanel"
+          aria-labelledby={`project-tab-${category}`}
+          className="mt-8"
+        >
+          <FanDeck
+            items={deckItems}
+            ariaLabel="Student project showcase deck"
+            accent="#FF6200"
+            minHeightClass="min-h-[340px]"
+            resetKey={category}
+            tone="light"
+          />
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setCategory('All')}
+            className="sbg-btn-primary inline-flex cursor-pointer items-center gap-2 border border-[#080808] bg-[#080808] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#FF6200] hover:text-[#080808]"
+          >
+            Explore All Projects
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

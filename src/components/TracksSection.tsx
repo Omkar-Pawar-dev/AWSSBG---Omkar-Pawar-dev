@@ -1,4 +1,3 @@
-import { useState, type CSSProperties } from 'react';
 import {
   Cloud,
   Code2,
@@ -31,19 +30,7 @@ const TRACK_HEX: Record<string, string> = {
   community: '#44B9D6',
 };
 
-const DECK_TILTS = [
-  'sbg-deck-tilt-left-soft',
-  'sbg-deck-tilt-right-soft',
-  'sbg-deck-tilt-left-soft',
-  'sbg-deck-tilt-right-soft',
-  'sbg-deck-tilt-left-soft',
-  'sbg-deck-tilt-mid',
-  'sbg-deck-tilt-right-soft',
-] as const;
-
 export function TracksSection() {
-  const [activeId, setActiveId] = useState<string>(TRACKS[0]?.id ?? 'cloud-aws');
-
   return (
     <section
       id="tracks"
@@ -51,111 +38,119 @@ export function TracksSection() {
       className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className="sbg-deck-frame p-6 sm:p-8 lg:p-10"
-          style={{ '--deck-accent': '#B052FF' } as CSSProperties}
-        >
-          {/* Deck Header Strip */}
-          <div className="flex flex-col gap-5 border-b border-[#3B3B3B] pb-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#B052FF] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#080808]">
-                  Deck 02
-                </span>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#B052FF]">
-                  02 / What We Do
-                </p>
-              </div>
-              <h2
-                id="tracks-heading"
-                className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
-              >
-                Seven hands-on tracks.{' '}
-                <span className="text-[#A3A3A3]">One builder mindset.</span>
-              </h2>
-              <p className="text-base leading-relaxed text-[#A3A3A3]">
-                Whether you are opening the AWS Console for the first time or automating CI/CD
-                pipelines, there is a focused track designed to get you shipping quickly.
-              </p>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <span className="border border-[#3B3B3B] bg-[#161616] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F9F9F9]">
-                {TRACKS.length} Track Cards
-              </span>
-            </div>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B052FF]">
+              02 / What We Do
+            </p>
+            <h2
+              id="tracks-heading"
+              className="text-3xl font-bold tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl"
+            >
+              Seven hands-on tracks.{' '}
+              <span className="text-[#A3A3A3]">One builder mindset.</span>
+            </h2>
           </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#A3A3A3]">
+            Whether you are opening the AWS Console for the first time or automating CI/CD
+            pipelines, pick a focused track and start shipping.
+          </p>
+        </div>
 
-          {/* Collectible 7-Card Builder Deck */}
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TRACKS.map((track, idx) => {
-              const Icon = TRACK_ICONS[track.icon];
-              const isWide = idx === 0;
-              const hex = TRACK_HEX[track.id] ?? '#FF6200';
-              const tilt = DECK_TILTS[idx % DECK_TILTS.length] ?? '';
-              const isActive = activeId === track.id;
+        {/* Asymmetric Poster Bento: Track 01 is a bold solid-orange anchor card */}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {TRACKS.map((track, idx) => {
+            const Icon = TRACK_ICONS[track.icon];
+            const isHeroTrack = idx === 0;
+            const hex = TRACK_HEX[track.id] ?? '#FF6200';
 
+            if (isHeroTrack) {
               return (
                 <article
                   key={track.id}
-                  onClick={() => setActiveId(track.id)}
-                  style={{ '--card-accent': hex } as CSSProperties}
-                  className={`sbg-deck-card ${tilt} ${
-                    isActive ? 'sbg-deck-card-active' : ''
-                  } ${isWide ? 'sm:col-span-2' : ''} flex h-full cursor-pointer flex-col justify-between`}
+                  className="sm:col-span-2 flex flex-col justify-between gap-6 border border-[#080808] bg-[#FF6200] p-7 text-[#080808] shadow-[6px_6px_0_0_#FFFFFF] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
-                  {/* Colored Card Header Bar */}
-                  <div
-                    className="flex items-center justify-between border-b border-[#3B3B3B] px-4 py-2"
-                    style={{ backgroundColor: hex }}
-                  >
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#080808]">
-                      Track {String(idx + 1).padStart(2, '0')} / 0{TRACKS.length}
-                    </span>
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#080808]">
-                      {isActive ? 'ACTIVE' : 'CARD'}
-                    </span>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="flex flex-1 flex-col justify-between gap-5 p-5">
-                    <div className="space-y-3.5">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border ${track.accent}`}
-                        >
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </div>
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
-                          {track.subtitle}
-                        </p>
-                      </div>
-
-                      <h3 className="font-mono text-lg font-normal text-white">
-                        {track.title}
-                      </h3>
-
-                      <p className="text-sm leading-relaxed text-[#A3A3A3]">{track.description}</p>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-12 w-12 items-center justify-center border border-[#080808] bg-[#080808] text-[#FF6200]">
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <span className="border border-[#080808] px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider">
+                        Track 01 • Core Pillar
+                      </span>
                     </div>
 
-                    <ul
-                      className="flex flex-wrap gap-1.5 border-t border-[#242424] pt-3"
-                      aria-label={`${track.title} highlights`}
-                    >
-                      {track.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="border border-[#3B3B3B] bg-[#161616] px-2 py-0.5 font-mono text-[11px] text-[#F9F9F9]"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    <div>
+                      <h3 className="text-2xl font-bold tracking-[-0.02em] text-[#080808] sm:text-3xl">
+                        {track.title}
+                      </h3>
+                      <p className="mt-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#080808]/80">
+                        {track.subtitle}
+                      </p>
+                    </div>
+
+                    <p className="max-w-xl text-sm leading-relaxed text-[#080808]/90 sm:text-base">
+                      {track.description}
+                    </p>
                   </div>
+
+                  <ul
+                    className="flex flex-wrap gap-2 border-t border-[#080808]/25 pt-4"
+                    aria-label={`${track.title} highlights`}
+                  >
+                    {track.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="bg-[#080808] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FFFFFF]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               );
-            })}
-          </div>
+            }
+
+            return (
+              <article
+                key={track.id}
+                style={{ borderLeftColor: hex, borderLeftWidth: '4px' }}
+                className="sbg-tile flex h-full flex-col justify-between gap-5 border border-[#3B3B3B] bg-[#080808]/95 p-5 hover:bg-[#121212]"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span style={{ color: hex }}>
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-mono text-lg font-normal text-white">{track.title}</h3>
+                    <p className="mt-0.5 font-mono text-[11px] text-[#A3A3A3]">{track.subtitle}</p>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-[#A3A3A3]">{track.description}</p>
+                </div>
+
+                <ul
+                  className="flex flex-wrap gap-1.5 pt-1"
+                  aria-label={`${track.title} highlights`}
+                >
+                  {track.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="bg-[#1B1B1B] px-2 py-0.5 font-mono text-[10px] text-[#E5E5E5]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

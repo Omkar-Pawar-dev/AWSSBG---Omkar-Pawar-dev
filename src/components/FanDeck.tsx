@@ -22,6 +22,7 @@ interface FanDeckProps {
   accent?: string;
   minHeightClass?: string;
   resetKey?: string;
+  tone?: 'dark' | 'light';
 }
 
 function getCircularOffset(index: number, active: number, total: number): number {
@@ -39,7 +40,9 @@ export function FanDeck({
   accent = '#FF6200',
   minHeightClass = 'min-h-[340px] sm:min-h-[320px]',
   resetKey,
+  tone = 'dark',
 }: FanDeckProps) {
+  const isLight = tone === 'light';
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -180,13 +183,21 @@ export function FanDeck({
 
       {/* Swipe & Index Controls */}
       {total > 1 && (
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#3B3B3B] pt-4">
+        <div
+          className={`mt-2 flex flex-wrap items-center justify-between gap-4 border-t pt-4 ${
+            isLight ? 'border-[#080808]/25' : 'border-[#3B3B3B]'
+          }`}
+        >
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={goPrev}
               aria-label={`Previous card in ${ariaLabel}`}
-              className="sbg-btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[#3B3B3B] bg-[#080808] text-white hover:border-white"
+              className={`sbg-btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center border ${
+                isLight
+                  ? 'border-[#080808] bg-[#FFFFFF] text-[#080808] hover:bg-[#080808] hover:text-white'
+                  : 'border-[#3B3B3B] bg-[#080808] text-white hover:border-white'
+              }`}
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -194,11 +205,19 @@ export function FanDeck({
               type="button"
               onClick={goNext}
               aria-label={`Next card in ${ariaLabel}`}
-              className="sbg-btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[#3B3B3B] bg-[#080808] text-white hover:border-white"
+              className={`sbg-btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center border ${
+                isLight
+                  ? 'border-[#080808] bg-[#FFFFFF] text-[#080808] hover:bg-[#080808] hover:text-white'
+                  : 'border-[#3B3B3B] bg-[#080808] text-white hover:border-white'
+              }`}
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            <span className="ml-2 font-mono text-xs uppercase tracking-wider text-[#F9F9F9]">
+            <span
+              className={`ml-2 font-mono text-xs uppercase tracking-wider ${
+                isLight ? 'text-[#080808] font-medium' : 'text-[#F9F9F9]'
+              }`}
+            >
               {String(safeActive + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
           </div>
@@ -214,8 +233,8 @@ export function FanDeck({
                   aria-label={`Show card ${idx + 1}: ${item.label}`}
                   aria-current={selected ? 'true' : undefined}
                   style={{
-                    backgroundColor: selected ? accent : '#242424',
-                    borderColor: selected ? '#FFFFFF' : '#3B3B3B',
+                    backgroundColor: selected ? accent : isLight ? '#D9D7CE' : '#242424',
+                    borderColor: selected ? (isLight ? '#080808' : '#FFFFFF') : isLight ? '#080808' : '#3B3B3B',
                   }}
                   className={`h-2.5 cursor-pointer border transition-all ${
                     selected ? 'w-7' : 'w-3 hover:border-white'
@@ -225,7 +244,11 @@ export function FanDeck({
             })}
           </div>
 
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
+          <p
+            className={`font-mono text-[11px] uppercase tracking-wider ${
+              isLight ? 'text-[#404040]' : 'text-[#737373]'
+            }`}
+          >
             Swipe, drag, or click side cards
           </p>
         </div>

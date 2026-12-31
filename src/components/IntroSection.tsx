@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { type CSSProperties } from 'react';
 import { ArrowRight, Compass, Layers, Sparkles } from 'lucide-react';
 import { INTRO_PILLARS } from '../data/siteData';
 
@@ -8,106 +8,75 @@ interface IntroSectionProps {
 
 const PILLAR_ICONS = [Compass, Layers, Sparkles];
 const PILLAR_ACCENTS = ['#FF6200', '#B052FF', '#44B9D6'] as const;
-const PILLAR_TILTS = [
-  'sbg-deck-tilt-left',
-  'sbg-deck-tilt-mid',
-  'sbg-deck-tilt-right',
-] as const;
+const STAGGER_OFFSETS = ['lg:mr-10', 'lg:mx-5', 'lg:ml-10'] as const;
 
 export function IntroSection({ onOpenJoin }: IntroSectionProps) {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-
   return (
-    <section id="about" aria-labelledby="about-heading" className="bg-transparent py-20 sm:py-24">
+    <section id="about" aria-labelledby="about-heading" className="bg-transparent py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className="sbg-deck-frame p-6 sm:p-8 lg:p-10"
-          style={{ '--deck-accent': '#FF6200' } as CSSProperties}
-        >
-          {/* Deck Header Strip */}
-          <div className="flex flex-col gap-6 border-b border-[#3B3B3B] pb-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#FF6200] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#080808]">
-                  Deck 01
-                </span>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF6200]">
-                  01 / About AWS SBG
-                </p>
-              </div>
-              <h2
-                id="about-heading"
-                className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
-              >
-                Not another college club.{' '}
-                <span className="text-[#A3A3A3]">A workshop floor for student builders.</span>
-              </h2>
-              <p className="max-w-2xl text-base leading-relaxed text-[#A3A3A3]">
-                <strong className="font-medium text-white">
-                  AWS Student Build Guild (AWS SBG) @ RMDSTIC
-                </strong>{' '}
-                is our campus&apos;s founding student-led community dedicated to practical cloud
-                computing, modern AI systems, and shipping real software together in Pune.
-              </p>
-            </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left: Open Editorial Manifesto Column (no outer box) */}
+          <div className="space-y-5 lg:col-span-5 lg:sticky lg:top-24">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FF6200]">
+              01 / About AWS SBG
+            </p>
+            <h2
+              id="about-heading"
+              className="text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl"
+            >
+              Not another college club.{' '}
+              <span className="text-[#FF6200]">A workshop floor</span> for student builders.
+            </h2>
+            <p className="text-base leading-relaxed text-[#A3A3A3]">
+              <strong className="font-medium text-white">
+                AWS Student Build Guild (AWS SBG) @ RMDSTIC
+              </strong>{' '}
+              is our campus&apos;s founding student-led community dedicated to practical cloud
+              computing, modern AI systems, and shipping real software together in Pune.
+            </p>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <span className="border border-[#3B3B3B] bg-[#161616] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#A3A3A3]">
-                {INTRO_PILLARS.length} Cards
-              </span>
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={() => onOpenJoin('membership')}
-                className="sbg-btn-secondary inline-flex cursor-pointer items-center gap-2 border border-[#3B3B3B] bg-[#080808] px-4 py-2 text-sm font-medium text-white hover:border-white hover:bg-[#121212]"
+                className="sbg-btn-primary inline-flex cursor-pointer items-center gap-2 border border-white bg-white px-5 py-2.5 text-sm font-medium text-[#080808] hover:border-[#FF6200] hover:bg-[#FF6200]"
               >
                 About Our Chapter &amp; Membership
-                <ArrowRight className="h-4 w-4 text-[#FF6200]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          {/* Fanned 3-Card Deck */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3 md:gap-7">
+          {/* Right: 3 Staggered Horizontal Index Slips with Bold Left Spines */}
+          <div className="space-y-5 lg:col-span-7">
             {INTRO_PILLARS.map((pillar, index) => {
               const Icon = PILLAR_ICONS[index] ?? Compass;
               const accent = PILLAR_ACCENTS[index] ?? '#FF6200';
-              const tilt = PILLAR_TILTS[index] ?? '';
-              const isActive = activeIndex === index;
+              const offset = STAGGER_OFFSETS[index] ?? '';
 
               return (
                 <article
                   key={pillar.title}
-                  onClick={() => setActiveIndex(index)}
                   style={{ '--card-accent': accent } as CSSProperties}
-                  className={`sbg-deck-card ${tilt} ${
-                    isActive ? 'sbg-deck-card-active' : ''
-                  } flex h-full cursor-pointer flex-col`}
+                  className={`sbg-deck-card ${offset} flex items-stretch overflow-hidden`}
                 >
-                  {/* Colored Card Tab Bar */}
+                  {/* Colored Left Index Spine */}
                   <div
-                    className="flex items-center justify-between border-b border-[#3B3B3B] px-4 py-2"
+                    className="flex w-16 shrink-0 flex-col items-center justify-between py-5 sm:w-20"
                     style={{ backgroundColor: accent }}
                   >
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#080808]">
-                      Card 0{index + 1} / 0{INTRO_PILLARS.length}
+                    <span className="font-mono text-lg font-bold text-[#080808]">
+                      0{index + 1}
                     </span>
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#080808]">
-                      {isActive ? 'FRONT' : 'PEEK'}
-                    </span>
+                    <Icon className="h-5 w-5 text-[#080808]" aria-hidden="true" />
                   </div>
 
-                  {/* Card Body */}
-                  <div className="flex flex-1 flex-col gap-4 p-6">
-                    <div
-                      className="inline-flex h-11 w-11 items-center justify-center border bg-[#161616]"
-                      style={{ borderColor: accent, color: accent }}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-mono text-lg font-normal text-white">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#A3A3A3]">{pillar.body}</p>
+                  {/* Body */}
+                  <div className="flex flex-1 flex-col justify-center gap-2 p-6 sm:p-7">
+                    <h3 className="font-mono text-xl font-normal text-white">{pillar.title}</h3>
+                    <p className="text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+                      {pillar.body}
+                    </p>
                   </div>
                 </article>
               );

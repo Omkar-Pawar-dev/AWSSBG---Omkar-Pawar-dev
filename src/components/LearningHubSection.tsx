@@ -1,4 +1,3 @@
-import { type CSSProperties } from 'react';
 import { ArrowRight, Award, BookOpen, Compass, FileCode2, Layers } from 'lucide-react';
 import { LEARNING_HUB } from '../data/siteData';
 import { FanDeck } from './FanDeck';
@@ -77,54 +76,44 @@ export function LearningHubSection({ onExploreHub }: LearningHubSectionProps) {
     <section
       id="learning"
       aria-labelledby="learning-heading"
-      className="border-t border-[#3B3B3B] bg-zine-dots py-20 sm:py-24"
+      className="bg-transparent py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className="sbg-deck-frame p-6 sm:p-8 lg:p-10"
-          style={{ '--deck-accent': '#44B9D6' } as CSSProperties}
-        >
-          <div className="flex flex-col gap-6 border-b border-[#3B3B3B] pb-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-[#44B9D6] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#080808]">
-                  Fan Stack 01
-                </span>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#44B9D6]">
-                  04 / Learning Hub Preview
-                </p>
-              </div>
-              <h2
-                id="learning-heading"
-                className="font-mono text-2xl font-normal tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl"
-              >
-                Zero-fluff guides written{' '}
-                <span className="text-[#A3A3A3]">by builders, for builders.</span>
-              </h2>
-              <p className="text-base leading-relaxed text-[#A3A3A3]">
-                Everything a student needs to go from opening an AWS account safely to deploying
-                real cloud workloads and preparing for certifications.
-              </p>
-            </div>
-
+        {/* Open Centered Header — no outer deck frame box */}
+        <div className="mx-auto max-w-2xl space-y-4 text-center">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#44B9D6]">
+            04 / Learning Hub Preview
+          </p>
+          <h2
+            id="learning-heading"
+            className="text-3xl font-bold tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl"
+          >
+            Zero-fluff guides written{' '}
+            <span className="text-[#44B9D6]">by builders, for builders.</span>
+          </h2>
+          <p className="text-base leading-relaxed text-[#A3A3A3]">
+            Swipe through our starter deck covering AWS fundamentals, cloud roadmaps, tutorials,
+            service cheatsheets, and certification prep.
+          </p>
+          <div className="pt-1">
             <button
               type="button"
               onClick={onExploreHub}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-2 border border-white bg-white px-4 py-2 text-sm font-medium text-[#080808] transition-colors hover:bg-[#FF6200] hover:border-[#FF6200]"
+              className="sbg-btn-secondary inline-flex cursor-pointer items-center gap-2 border border-white bg-white px-5 py-2 text-sm font-medium text-[#080808] hover:border-[#44B9D6] hover:bg-[#44B9D6]"
             >
               Explore Learning Hub
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
+        </div>
 
-          <div className="mt-6">
-            <FanDeck
-              items={deckItems}
-              ariaLabel="Learning Hub guides deck"
-              accent="#44B9D6"
-              minHeightClass="min-h-[340px]"
-            />
-          </div>
+        <div className="mt-10">
+          <FanDeck
+            items={deckItems}
+            ariaLabel="Learning Hub guides deck"
+            accent="#44B9D6"
+            minHeightClass="min-h-[340px]"
+          />
         </div>
       </div>
     </section>
