@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
-export type RevealVariant = 'up' | 'wipe' | 'tilt-snap';
+export type RevealVariant =
+  | 'up'
+  | 'wipe'
+  | 'tilt-snap'
+  | 'from-left'
+  | 'from-right'
+  | 'from-top'
+  | 'pop-in';
 
 export function useReveal<T extends HTMLElement>(variant: RevealVariant = 'up') {
   const ref = useRef<T | null>(null);
@@ -34,7 +41,7 @@ export function useReveal<T extends HTMLElement>(variant: RevealVariant = 'up') 
           }
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.1 },
     );
 
     observer.observe(el);

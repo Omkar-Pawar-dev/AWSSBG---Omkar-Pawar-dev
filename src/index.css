@@ -77,7 +77,7 @@
 }
 
 .bg-zine-dots {
-  background-color: #101010;
+  background-color: rgba(16, 16, 16, 0.72);
   background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
   background-size: 18px 18px;
 }
@@ -265,6 +265,50 @@
   }
 }
 
+@keyframes reveal-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 12px, 0) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes reveal-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 12px, 0) rotate(1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes reveal-from-top {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88) rotate(-1.2deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
 .reveal-block {
   opacity: 1;
   transform: none;
@@ -287,6 +331,26 @@
       animation-timeline: view();
       animation-range: entry 2% entry 36%;
     }
+    .reveal-block.reveal-from-left {
+      animation: reveal-from-left linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 38%;
+    }
+    .reveal-block.reveal-from-right {
+      animation: reveal-from-right linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 38%;
+    }
+    .reveal-block.reveal-from-top {
+      animation: reveal-from-top linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 34%;
+    }
+    .reveal-block.reveal-pop-in {
+      animation: reveal-pop-in linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 36%;
+    }
   }
 
   @supports not ((animation-timeline: view()) and (animation-range: entry)) {
@@ -306,10 +370,30 @@
       transform: translate3d(0, 26px, 0) rotate(-0.8deg);
       transition: opacity 0.45s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .reveal-block.reveal-pending.reveal-from-left {
+      opacity: 0;
+      transform: translate3d(-44px, 12px, 0) rotate(-1.5deg);
+      transition: opacity 0.45s ease-out, transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .reveal-block.reveal-pending.reveal-from-right {
+      opacity: 0;
+      transform: translate3d(44px, 12px, 0) rotate(1.5deg);
+      transition: opacity 0.45s ease-out, transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .reveal-block.reveal-pending.reveal-from-top {
+      opacity: 0;
+      transform: translate3d(0, -32px, 0);
+      transition: opacity 0.45s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-block.reveal-pending.reveal-pop-in {
+      opacity: 0;
+      transform: scale(0.88) rotate(-1.2deg);
+      transition: opacity 0.4s ease-out, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
     .reveal-block.reveal-pending.is-visible {
       opacity: 1;
       clip-path: inset(0 0 0 0);
-      transform: translate3d(0, 0, 0) rotate(0deg);
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     }
   }
 
@@ -356,6 +440,79 @@ html.lenis body {
 }
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
+}
+
+/* Mouse-tracking interactive backdrop & continuous ambient shards */
+.sbg-mouse-backdrop {
+  --mx: 50vw;
+  --my: 35vh;
+}
+
+.sbg-mouse-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 98, 0, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 98, 0, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(300px circle at var(--mx) var(--my), #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(300px circle at var(--mx) var(--my), #000 0%, transparent 72%);
+}
+
+.sbg-mouse-glow {
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(255, 98, 0, 0.14) 0%,
+    rgba(176, 82, 255, 0.08) 42%,
+    transparent 74%
+  );
+}
+
+.sbg-shard-wrap {
+  --px: 0px;
+  --py: 0px;
+  transform: translate3d(var(--px), var(--py), 0);
+  will-change: transform;
+}
+
+@keyframes drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) rotate(90deg);
+  }
+}
+
+@keyframes drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(45deg);
+  }
+  50% {
+    transform: translate3d(-18px, 16px, 0) rotate(135deg);
+  }
+}
+
+@keyframes drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12px, 14px, 0) rotate(-60deg);
+  }
+  66% {
+    transform: translate3d(-14px, -12px, 0) rotate(60deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-drift-a {
+    animation: drift-a 9s ease-in-out infinite;
+  }
+  .animate-drift-b {
+    animation: drift-b 12s ease-in-out infinite;
+  }
+  .animate-drift-c {
+    animation: drift-c 15s ease-in-out infinite;
+  }
 }
 
 /* Native <dialog> modal — strict 0px corners, tactile hard-offset shadow */
